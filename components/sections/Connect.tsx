@@ -1,27 +1,29 @@
-import { Fire, Logo } from "../Brand";
+import { Logo } from "../Brand";
+import { SectionHead } from "./Head";
 import { FAQS, PARTNER_GROUPS, SOCIALS, TEAM } from "@/lib/content";
 
 export function Faq() {
   return (
     <section className="s" id="faq" data-t="FAQ">
-      <div className="w">
-        <div className="kick rv">
-          <b>07</b> FAQs
-        </div>
-        <h2 className="rv">
-          Good <Fire style={{ fontSize: "1.04em" }}>questions</Fire>
-        </h2>
-        <p className="lead rv">Everything you need to know about Road to Legacy.</p>
-        <div className="faq">
-          {FAQS.map((f) => (
-            <details key={f.q} className="panel rv">
-              <summary>
-                {f.q}
-                <i>+</i>
-              </summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
+      <div className="w faq-wrap">
+        <p className="label">
+          <b>07</b>FAQ
+        </p>
+        <div>
+          <h2 className="h2">Questions first-years ask</h2>
+          <div className="faq">
+            {FAQS.map((f) => (
+              <details key={f.q}>
+                <summary>
+                  {f.q}
+                  <svg viewBox="0 0 16 16" strokeWidth="1.5" aria-hidden="true">
+                    <path d="M8 2v12M2 8h12" />
+                  </svg>
+                </summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -32,26 +34,23 @@ export function Partners() {
   return (
     <section className="s" id="partners" data-t="Partners">
       <div className="w">
-        <div className="kick">
-          <b>08</b> Organizers &amp; ecosystem
-        </div>
-        <h2>
-          Official{" "}
-          <span className="collab">
-            <b>Collab</b>
-            <i>oration</i>
-          </span>
-        </h2>
+        <SectionHead idx="08" label="Partners" title="The organizations behind RTL 3.0" />
         <div className="groups">
           {PARTNER_GROUPS.map((g) => (
-            <div key={g.title} className="grp">
+            <div key={g.title} className="grp" data-reveal>
               <h4>{g.title}</h4>
-              {g.items.map((p) => (
-                <div key={p.name + (p.sub ?? "")} className="lg">
-                  {p.name}
-                  {p.sub && <small>{p.sub}</small>}
-                </div>
-              ))}
+              {g.items.map((p) =>
+                p.logo ? (
+                  <div key={p.name} className={`lg${p.badge ? " badge" : ""}`} title={p.name}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={p.logo} alt={p.name} loading="lazy" />
+                  </div>
+                ) : (
+                  <div key={p.name} className="lg txt">
+                    {p.name}
+                  </div>
+                )
+              )}
             </div>
           ))}
         </div>
@@ -64,44 +63,49 @@ export function Contact() {
   return (
     <section className="s" id="contact" data-t="Contact">
       <div className="w">
-        <div className="kick rv">
-          <b>09</b> Contact us
-        </div>
-        <h2 className="rv">
-          Stay <Fire style={{ fontSize: "1.04em" }}>connected</Fire>
-        </h2>
-        <p className="lead rv">Follow IT Legacy for registration news, session announcements and everything RTL 3.0.</p>
+        <SectionHead
+          idx="09"
+          label="Contact"
+          title="Follow IT Legacy for registration news"
+          brush="IT Legacy"
+          lead="Session announcements, registration dates and everything RTL 3.0 go out on these channels first."
+        />
         <div className="soc">
           {SOCIALS.map((s) => (
-            <a key={s.name} className="panel lift rv" href={s.href} target="_blank" rel="noopener">
-              <svg>
+            <a key={s.name} href={s.href} target="_blank" rel="noopener" data-reveal>
+              <svg aria-hidden="true">
                 <use href={`#${s.icon}`} />
               </svg>
               <div>
                 <b>{s.name}</b>
                 <span>{s.handle}</span>
               </div>
+              <svg className="go" viewBox="0 0 16 16" strokeWidth="1.5" aria-hidden="true">
+                <path d="M5 11l6-6M6 5h5v5" />
+              </svg>
             </a>
           ))}
         </div>
-        <div className="team">
-          {TEAM.map((p) => (
-            <div key={p.name} className="panel lift">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              {p.photo && <img src={p.photo} alt="" loading="lazy" />}
-              <b>{p.name}</b>
-              <span>{p.role}</span>
-              <nav>
-                {p.email && <a href={`mailto:${p.email}`}>Email</a>}
-                {p.linkedin && (
-                  <a href={p.linkedin} target="_blank" rel="noopener">
-                    LinkedIn
-                  </a>
-                )}
-              </nav>
-            </div>
-          ))}
-        </div>
+        {TEAM.length > 0 && (
+          <div className="team">
+            {TEAM.map((p) => (
+              <div key={p.name} className="col">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {p.photo && <img src={p.photo} alt={p.name} loading="lazy" />}
+                <b>{p.name}</b>
+                <span>{p.role}</span>
+                <div className="links">
+                  {p.email && <a href={`mailto:${p.email}`}>Email</a>}
+                  {p.linkedin && (
+                    <a href={p.linkedin} target="_blank" rel="noopener">
+                      LinkedIn
+                    </a>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
@@ -113,9 +117,12 @@ export function Footer() {
       <div className="fw">
         <Logo />
         <div className="pow">
-          Powered by {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/logos/ieee-logo-white.png" alt="IEEE" /> and {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/logos/LogoXSmall.png" alt="IT Legacy" style={{ height: 26 }} />
+          Powered by
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/assets/logos/ieee-logo-white.png" alt="IEEE Student Branch, University of Sri Jayewardenepura" />
+          and
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/assets/logos/LogoXSmall.png" alt="IT Legacy" style={{ height: 24 }} />
         </div>
         <div className="fl">
           <a href="#roadmap">Register</a>
@@ -125,8 +132,9 @@ export function Footer() {
         </div>
       </div>
       <div className="copy">
-        <span>© 2026 Road to Legacy 3.0. All rights reserved.</span>
-        <span>IEEE Student Branch · University of Sri Jayewardenepura</span>
+        <span>© 2026 Road to Legacy 3.0</span>
+        <span>Photos from Road to Legacy 1.0 and 2.0</span>
+        <span>IEEE Student Branch, University of Sri Jayewardenepura</span>
       </div>
     </footer>
   );

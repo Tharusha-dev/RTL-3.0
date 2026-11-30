@@ -13,6 +13,7 @@ export const NAV_LINKS = [
 export const MENU_LINKS = [
   { href: "#about", label: "About" },
   { href: "#mission", label: "Mission" },
+  { href: "#community", label: "Community" },
   { href: "#roadmap", label: "Roadmap" },
   { href: "#memories", label: "Memories" },
   { href: "#sessions", label: "Sessions" },
@@ -21,10 +22,12 @@ export const MENU_LINKS = [
   { href: "#contact", label: "Contact" },
 ];
 
-export const TAPES = {
-  top: ["Registration coming soon", "Road to Legacy 3.0", "Unlock potential", "Shape futures"],
-  bottom: ["IT Legacy", "USJ · UOC · UOM", "IEEE SB USJ", "First years, first step"],
-};
+export const CAMPUSES = [
+  { code: "USJ", name: "University of Sri Jayewardenepura" },
+  { code: "UOC", name: "University of Colombo" },
+  { code: "UOM", name: "University of Moratuwa" },
+  { code: "UoK", name: "University of Kelaniya" },
+];
 
 export type Stop = {
   title: string;
@@ -33,49 +36,161 @@ export type Stop = {
 };
 
 export const ROADMAP: Stop[] = [
-  { title: "Organizing Committee Applications", text: "OC applications are no longer open. Thank you to everyone who applied.", status: "closed" },
-  { title: "Delegate Registration", text: "First-year undergraduates secure their place at the summit.", status: "next" },
-  { title: "Skill-Building Sessions", text: "Workshops that prepare delegates before the main event.", status: "upcoming" },
+  { title: "Organizing committee applications", text: "OC applications are no longer open. Thank you to everyone who applied.", status: "closed" },
+  { title: "Delegate registration", text: "First-year undergraduates secure their place at the summit.", status: "next" },
+  { title: "Skill-building sessions", text: "Workshops that prepare delegates before the main event.", status: "upcoming" },
   { title: "Road to Legacy 3.0", text: "The flagship event: industry leaders, mentors and the whole community.", status: "summit" },
 ];
 
-export const MEMORIES = [
-  { src: "/assets/memories/mem6.jpg", href: "https://web.facebook.com/photo/?fbid=122128819454091765&set=pcb.122128823096091765" },
-  { src: "/assets/memories/mem1-1.jpg", href: "https://web.facebook.com/photo/?fbid=122128783280091765&set=pcb.122128823096091765" },
-  { src: "/assets/memories/mem1-2.jpg", href: "https://web.facebook.com/photo?fbid=122128788746091765&set=pcb.122128823096091765" },
-  { src: "/assets/memories/mem2-1.jpg", href: "https://web.facebook.com/photo?fbid=122185867700091765&set=a.122119007798091765" },
+// Photos from past Road to Legacy events (the RTL 2.0 site's archive). The hero shot shows a Road to Legacy 1.0 banner,
+// so captions name the series, not a specific edition, unless the photo itself shows which one.
+export const HERO_PHOTO = { src: "/assets/photos/rtl1-guest-speech.jpg", alt: "A guest speaker at the podium during Road to Legacy 1.0" };
+
+export const PHOTOS = {
+  hall: { src: "/assets/memories/mem6.jpg", alt: "First-year delegates filling the hall at a past Road to Legacy" },
+  stage: { src: "/assets/memories/mem1-2.jpg", alt: "Student organizers at the laptop on stage during Road to Legacy 1.0" },
+  delegates: { src: "/assets/memories/mem2-1.jpg", alt: "Delegates from three universities together on the steps at the Road to Legacy 2.0 meetup" },
+};
+
+// Memories as photo chapters: one pinned photo that changes as the visitor scrolls through the three chapters.
+export const CHAPTERS = [
+  { title: "A full hall of first-years", text: "Delegates from different universities in one room, hearing how people found their way into the industry.", photo: PHOTOS.hall, href: "https://web.facebook.com/photo/?fbid=122128819454091765&set=pcb.122128823096091765" },
+  { title: "Run by students", text: "Student organizers run every part of the day, on the stage and behind it.", photo: PHOTOS.stage, href: "https://web.facebook.com/photo?fbid=122128788746091765&set=pcb.122128823096091765" },
+  { title: "Friends from three campuses", text: "Delegates from USJ, UOC and UOM together at the RTL 2.0 meetup, the network the event is built for.", photo: PHOTOS.delegates, href: "https://web.facebook.com/photo?fbid=122185867700091765&set=a.122119007798091765" },
 ];
 
-export const SESSIONS = [
-  { company: "WSO2", title: "Software Engineering", text: "Modern development practices and the future of software engineering, with hands-on examples and case studies." },
-  { company: "TIQRI", title: "AI & Cybersecurity", text: "Where artificial intelligence meets the security challenges of today's digital landscape." },
-  { company: "SPIL Glass Software", title: "Project Management & Business Analysis", text: "Strategic approaches to project execution and effective business analysis for modern organizations." },
-  { company: "Mogo Games", title: "Game Development", text: "Building immersive games from concept to deployment with the latest tools in the industry." },
-  { company: "Industry Leaders", title: "Panel Discussion", text: "Professionals on career growth, technology trends and professional development." },
-  { company: "Popcorn Teams", title: "Motivational Speech", text: "Personal and professional transformation, leadership and achieving excellence in your career." },
+// Hero flyer cards: RTL 2.0 speakers with clean portraits (4:5 crops in /assets/flyers).
+const F = "/assets/flyers";
+export const FLYERS = [
+  { name: "Dakshina Wijayakulathilaka", role: "Lead Game Developer, Mogo Games", photo: `${F}/dakshina.jpg` },
+  { name: "Shamali Weerasinghe", role: "Associate Tech Lead, TIQRI", photo: `${F}/shamali.jpg` },
+  { name: "Rukshan Senanayake", role: "Software Engineer, Enzi LLC", photo: `${F}/rukshan.jpg` },
+  { name: "Hashy Perera", role: "Deputy Head of Operations, SPIL Glass", photo: `${F}/hashini.jpg` },
+  { name: "Nipuna Ruhunage", role: "Security Architect, TIQRI", photo: `${F}/nipuna.jpg` },
+  { name: "Omal Wijegunawardana", role: "Senior Software Engineer, WSO2", photo: `${F}/omal.jpg` },
+  { name: "Dimuth Jayawardena", role: "Senior Game Developer, Mogo Games", photo: `${F}/dimuthu.jpg` },
+  { name: "Vishwajith Weerasinghe", role: "Co-founder, DevX Technologies", photo: `${F}/vihvajith.jpg` },
+];
+
+// "What do you enjoy?" picker above the sessions: each interest points at the RTL 2.0 talks that match it.
+export const INTERESTS = [
+  { id: "build", label: "Building software", sessions: [0, 4] },
+  { id: "secure", label: "Security and AI", sessions: [1] },
+  { id: "games", label: "Making games", sessions: [3] },
+  { id: "lead", label: "Leading teams", sessions: [2, 5] },
+];
+
+export type Speaker = { name: string; role: string; photo: string };
+
+const S = "/assets/speakers";
+
+// RTL 2.0 lineup, from the RTL 2.0 site. Roles are the first title each speaker listed.
+export const SESSIONS: { company: string; title: string; text: string; speakers: Speaker[] }[] = [
+  {
+    company: "WSO2",
+    title: "Software engineering",
+    text: "Modern development practices and the future of software engineering, with hands-on examples and case studies.",
+    speakers: [
+      { name: "Omal Wijegunawardana", role: "Senior Software Engineer, WSO2", photo: `${S}/omal.jpg` },
+      { name: "Nipuni Paaris", role: "Associate Technical Lead, WSO2", photo: `${S}/nipuni-se.jpg` },
+    ],
+  },
+  {
+    company: "TIQRI",
+    title: "AI and cybersecurity",
+    text: "Where artificial intelligence meets the security challenges of today's digital landscape.",
+    speakers: [
+      { name: "Nipuna Ruhunage", role: "Security Architect", photo: `${S}/nipuna.jpg` },
+      { name: "Shamali Weerasinghe", role: "Associate Tech Lead, TIQRI", photo: `${S}/shamali.jpg` },
+    ],
+  },
+  {
+    company: "SPIL Glass Software",
+    title: "Project management and business analysis",
+    text: "Strategic approaches to project execution and effective business analysis for modern organizations.",
+    speakers: [{ name: "Hashy Perera", role: "Deputy Head of Operations", photo: `${S}/hashini.jpg` }],
+  },
+  {
+    company: "Mogo Games",
+    title: "Game development",
+    text: "Building games from concept to deployment with the tools the industry uses today.",
+    speakers: [
+      { name: "Dakshina Wijayakulathilaka", role: "Lead Game Developer", photo: `${S}/dakshina.jpg` },
+      { name: "Dimuth Jayawardena", role: "Senior Game Developer", photo: `${S}/dimuthu.jpg` },
+    ],
+  },
+  {
+    company: "Industry leaders",
+    title: "Panel discussion",
+    text: "Professionals on career growth, technology trends and professional development.",
+    speakers: [
+      { name: "Dulaj Prabasha", role: "Software Engineer, WSO2", photo: `${S}/dulaj.jpg` },
+      { name: "Rukshan Senanayake", role: "Software Engineer, Enzi LLC", photo: `${S}/rukshan.jpg` },
+      { name: "Vishwajith Weerasinghe", role: "Co-founder, DevX Technologies", photo: `${S}/vihvajith.jpg` },
+    ],
+  },
+  {
+    company: "Popcorn Teams",
+    title: "Motivational speech",
+    text: "Personal and professional growth, leadership and doing excellent work in your career.",
+    speakers: [{ name: "Fahad Farook", role: "Co-founder, Popcorn Teams", photo: `${S}/farook.jpg` }],
+  },
 ];
 
 export const FAQS = [
   { q: "What is Road to Legacy?", a: "Road to Legacy is an event designed to bridge the gap between industry leaders and aspiring IT professionals, giving students valuable insights, essential skills and career guidance." },
-  { q: "What is the purpose of Road to Legacy?", a: "To unlock potential and shape futures: guiding first-year undergraduates to shape their journey with purpose while forging lasting connections across universities." },
+  { q: "What is the purpose of Road to Legacy?", a: "To help first-year undergraduates shape their university journey with purpose, and to build lasting connections across universities." },
   { q: "Who can attend?", a: "Road to Legacy is built for first-year undergraduates passionate about Information Technology. Delegate registration details will be shared when registration opens." },
-  { q: "Who are the collaboration partners?", a: "The event is a collaboration between the IEEE Student Branch of the University of Sri Jayewardenepura and students from the University of Colombo and the University of Moratuwa." },
-  { q: "What is IT Legacy?", a: "A community of IT students from UOM, USJ and UOC, united to explore technology, innovation and collaboration." },
+  {
+    q: "Who are the collaboration partners?",
+    a: "Road to Legacy 3.0 is organized by the IEEE Student Branch of the University of Sri Jayewardenepura, together with students from the University of Colombo and the University of Moratuwa, and in collaboration with the IEEE Student Branch of the University of Kelaniya.",
+  },
+  { q: "What is IT Legacy?", a: "A community of IT students from UOM, USJ and UOC, united to explore technology, innovation and collaboration. For RTL 3.0 the community grows to include the University of Kelaniya." },
   { q: "When does registration open?", a: "Delegate registration is coming soon. Follow IT Legacy and the IEEE Student Branch of USJ on social media so you don't miss it." },
 ];
 
-export const PARTNER_GROUPS = [
-  { title: "Sponsored by", items: [{ name: "IEEE Young Professionals", sub: "with IEEE Foundation" }] },
-  { title: "Ecosystem partner", items: [{ name: "IEEE Young Professionals", sub: "Sri Lanka" }, { name: "StudPro" }] },
-  { title: "Official collaboration", items: [{ name: "IEEE Students", sub: "with IEEE Foundation" }] },
+export type Partner = { name: string; logo?: string; badge?: boolean };
+
+const P = "/assets/partners";
+
+export const PARTNER_GROUPS: { title: string; items: Partner[] }[] = [
+  { title: "Sponsored by", items: [{ name: "IEEE Young Professionals and IEEE Foundation", logo: `${P}/yp-foundation.png` }] },
+  {
+    title: "Ecosystem partners",
+    items: [
+      { name: "IEEE Young Professionals Sri Lanka", logo: `${P}/ieee-yp-sl.png` },
+      { name: "StudPro", logo: `${P}/studpro.png` },
+    ],
+  },
+  {
+    title: "Official collaboration",
+    items: [
+      { name: "IEEE Students", logo: `${P}/ieee-students.png` },
+      { name: "IEEE Foundation", logo: `${P}/ieee-foundation.png` },
+      { name: "IEEE Foundation Donor Supported Program", logo: `${P}/foundation-donor.jpg`, badge: true },
+    ],
+  },
   {
     title: "In collaboration with",
     items: [
+      // No logo file for CS in the brand package yet; shown as text until one is added.
       { name: "CS" },
-      { name: "University of Kelaniya", sub: "IEEE Student Branch" },
-      { name: "ACM", sub: "University of Colombo School of Computing" },
+      { name: "University of Kelaniya IEEE Student Branch", logo: `${P}/uok-ieee-sb.png` },
+      { name: "ACM Student Chapter, University of Colombo School of Computing", logo: `${P}/acm-ucsc.svg` },
     ],
   },
+];
+
+// Logo row under the hero, shown in white. `raw` logos are already white and skip the white-out filter.
+export const LOGO_ROW: { src: string; alt: string; raw?: boolean; tall?: boolean }[] = [
+  { src: "/assets/logos/ieee-logo-white.png", alt: "IEEE Student Branch, University of Sri Jayewardenepura", raw: true, tall: true },
+  { src: `${P}/uok-ieee-sb-white.png`, alt: "IEEE Student Branch, University of Kelaniya", raw: true },
+  { src: `${P}/ieee-yp.png`, alt: "IEEE Young Professionals", tall: true },
+  { src: `${P}/ieee-foundation.png`, alt: "IEEE Foundation" },
+  { src: `${P}/ieee-students.png`, alt: "IEEE Students", tall: true },
+  { src: `${P}/ieee-yp-sl-white.png`, alt: "IEEE Young Professionals Sri Lanka", raw: true },
+  { src: `${P}/studpro.png`, alt: "StudPro" },
+  { src: `${P}/acm-ucsc-white.svg`, alt: "ACM Student Chapter, UCSC", raw: true, tall: true },
 ];
 
 export const SOCIALS = [

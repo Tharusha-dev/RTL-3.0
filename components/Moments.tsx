@@ -49,12 +49,6 @@ export function PhotoChapters() {
           ))}
         </ol>
         <div className="chapters-art" data-reveal>
-          {/* flyer-style strokes: one behind the frame, one over its corner; they shift with each chapter */}
-          <svg className="ca-strokes back" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
-            <g filter="url(#brush-s)">
-              <path className={`ca coral c${active}`} d="M 330 -30 C 420 40 300 120 410 190" pathLength={1} />
-            </g>
-          </svg>
           <div className="chapters-photo">
             {CHAPTERS.map((c, i) => (
               <a key={c.title} href={c.href} target="_blank" rel="noopener" className={`ph${i === active ? " on" : ""}`} tabIndex={i === active ? 0 : -1} aria-hidden={i !== active}>
@@ -63,11 +57,6 @@ export function PhotoChapters() {
               </a>
             ))}
           </div>
-          <svg className="ca-strokes front" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
-            <g filter="url(#brush-s)">
-              <path className={`ca blue c${active}`} d="M -20 250 C 30 220 20 330 110 290" pathLength={1} mask="url(#dither-g)" />
-            </g>
-          </svg>
         </div>
       </div>
     </div>

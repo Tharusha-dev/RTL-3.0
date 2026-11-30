@@ -1,4 +1,5 @@
 import { Sprites } from "@/components/Brand";
+import FooterReveal from "@/components/FooterReveal";
 import Loader from "@/components/Loader";
 import Motion from "@/components/Motion";
 import Nav from "@/components/Nav";
@@ -16,20 +17,23 @@ export default function Home() {
       <Motion />
       <Toast />
       <Nav />
-      <main>
-        <Hero />
-        <LogoRow />
-        <About />
-        <Mission />
-        <Community />
-        <Roadmap />
-        <Memories />
-        <Sessions />
-        <Faq />
-        <Partners />
-        <Contact />
-      </main>
-      <Footer />
+      <div className="page-content">
+        <main>
+          <Hero />
+          <LogoRow />
+          <About />
+          <Mission />
+          <Community />
+          <Roadmap />
+          <Memories />
+          <Sessions />
+          <Faq />
+          <Partners />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+      <FooterReveal />
     </>
   );
 }

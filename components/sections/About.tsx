@@ -96,25 +96,27 @@ export function Mission() {
 
 export function Community() {
   return (
-    <section className="s" id="community" data-t="Community">
+    <section className="s collab" id="community" data-t="Collaboration">
       <div className="w">
         <SectionHead
           idx="03"
-          label="IT Legacy"
+          label="Collaboration"
           title="Four campuses, one community"
           brush="community"
           lead="Road to Legacy 3.0 is organised by the IEEE Student Branch of the University of Sri Jayewardenepura, in collaboration with AIESEC in the University of Moratuwa, the ACM Student Chapter of UCSC, and the IEEE Student Branch of the University of Kelaniya."
         />
-        <div className="campus">
+        <ul className="campus" aria-label="Collaborating universities and organizations">
           {CAMPUSES.map((c, i) => (
-            <div key={c.code} className="col" data-reveal style={{ "--d": i } as React.CSSProperties}>
-              <b>{c.code}</b>
+            <li key={c.code} className="col" data-reveal style={{ "--d": i } as React.CSSProperties}>
+              <span className="campus-code" aria-hidden="true">
+                {c.code}
+              </span>
               <p className="cm">{c.committee}</p>
-              <p>{c.name}</p>
+              <h3 className="univ">{c.name}</h3>
               <p className="role">{c.role}</p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

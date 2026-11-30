@@ -1,4 +1,4 @@
-import type { CSSProperties, ElementType, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 // Logo rays: wedges fanning up from the base, clipped to the triangle.
 export const RAYS = Array.from({ length: 13 }, (_, i) => {
@@ -8,7 +8,7 @@ export const RAYS = Array.from({ length: 13 }, (_, i) => {
   return `M${ox} ${oy}L${p(a0)}L${p(a1)}Z`;
 });
 
-export function MarkContent({ animate = false }: { animate?: boolean }) {
+export function MarkContent({ animate = false, noLabel = false }: { animate?: boolean; noLabel?: boolean }) {
   return (
     <>
       <g clipPath="url(#tri)">
@@ -16,9 +16,11 @@ export function MarkContent({ animate = false }: { animate?: boolean }) {
           <path key={i} className={animate ? "ray" : undefined} style={animate ? { animationDelay: `${i * 45}ms` } : undefined} fill="url(#rayg)" d={d} />
         ))}
       </g>
-      <text x="50" y="77" textAnchor="middle" fontFamily="Poppins,sans-serif" fontWeight="800" fontSize="13" fill="#fff">
-        3.0
-      </text>
+      {!noLabel && (
+        <text x="50" y="77" textAnchor="middle" fontFamily="Montserrat,sans-serif" fontWeight="800" fontSize="13" fill="#f4f6fc">
+          3.0
+        </text>
+      )}
     </>
   );
 }
@@ -36,12 +38,24 @@ export function Sprites() {
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
       <defs>
         <linearGradient id="rayg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ff7a3a" />
-          <stop offset="1" stopColor="#e8451c" />
+          <stop offset="0" stopColor="#fc6444" />
+          <stop offset="1" stopColor="#fc6444" />
         </linearGradient>
         <clipPath id="tri">
           <path d="M50 2 L97 66 L3 66 Z" />
         </clipPath>
+        {/* Shared brush look for strokes outside the hero: a fixed-seed rough edge and a dot dither, matching the flyer cards. */}
+        <filter id="brush-s" x="-10%" y="-40%" width="120%" height="180%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04 0.12" numOctaves="2" seed="3" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <pattern id="dots-g" width="5" height="5" patternUnits="userSpaceOnUse">
+          <rect width="5" height="5" fill="#fff" />
+          <circle cx="2.5" cy="2.5" r="1.1" fill="#000" />
+        </pattern>
+        <mask id="dither-g" maskUnits="userSpaceOnUse" x="-4000" y="-4000" width="12000" height="40000">
+          <rect x="-4000" y="-4000" width="12000" height="40000" fill="url(#dots-g)" />
+        </mask>
         <symbol id="mark" viewBox="0 0 100 80">
           <MarkContent />
         </symbol>
@@ -80,40 +94,5 @@ export function Logo({ mark }: { mark?: ReactNode }) {
       {mark ?? <Mark />}
       <Wordmark />
     </div>
-  );
-}
-
-// 3D poster type: the ::after layer reads its text from data-t (see globals.css).
-type FxProps = { children: string; as?: ElementType; style?: CSSProperties };
-
-export function Fire({ children, as: Tag = "span", style }: FxProps) {
-  return (
-    <Tag className="fire" data-t={children} style={style}>
-      {children}
-    </Tag>
-  );
-}
-
-export function Chrome({ children, as: Tag = "span", style }: FxProps) {
-  return (
-    <Tag className="chrome" data-t={children} style={style}>
-      {children}
-    </Tag>
-  );
-}
-
-export function UsjCog() {
-  return (
-    <svg viewBox="0 0 40 40" aria-hidden="true">
-      <g fill="none" stroke="#1e6bd6" strokeWidth="2">
-        <circle cx="20" cy="20" r="8" />
-        <circle cx="20" cy="20" r="3" fill="#1e6bd6" />
-      </g>
-      <g fill="#1e6bd6">
-        {Array.from({ length: 12 }, (_, k) => (
-          <rect key={k} x="18.5" y="2" width="3" height="7" rx="1" transform={`rotate(${k * 30} 20 20)`} />
-        ))}
-      </g>
-    </svg>
   );
 }

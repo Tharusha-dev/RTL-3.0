@@ -1,48 +1,44 @@
-import { Fire } from "../Brand";
-import { MEMORIES, ROADMAP, SESSIONS, type Stop } from "@/lib/content";
+import type { CSSProperties } from "react";
+import { MarkContent } from "../Brand";
+import { PhotoChapters, SessionList } from "../Moments";
+import { SectionHead } from "./Head";
+import { ROADMAP, type Stop } from "@/lib/content";
 
-function StopStatus({ status }: { status: Stop["status"] }) {
-  switch (status) {
-    case "closed":
-      return (
-        <div className="stamp">
-          <Fire>Closed</Fire>
-        </div>
-      );
-    case "next":
-      return <span className="badge next">Coming soon</span>;
-    case "upcoming":
-      return <span className="badge">Upcoming</span>;
-    case "summit":
-      return <span className="badge">The summit</span>;
-  }
-}
+const STATE: Record<Stop["status"], string> = {
+  closed: "Closed",
+  next: "Opens soon",
+  upcoming: "Upcoming",
+  summit: "The summit",
+};
 
 export function Roadmap() {
+  // The coral line runs up to the current stop, which carries the logo's sunburst as its marker.
+  const nextIdx = Math.max(0, ROADMAP.findIndex((s) => s.status === "next"));
+  const prog = `${(nextIdx / ROADMAP.length) * 100 + 2}%`;
   return (
     <section className="s" id="roadmap" data-t="Roadmap">
       <div className="w">
-        <div className="kick rv">
-          <b>04</b> Current status &amp; phases
-        </div>
-        <h2 className="rv">
-          The road <Fire style={{ fontSize: "1.04em" }}>ahead</Fire>
-        </h2>
-        <div className="road">
+        <SectionHead idx="04" label="Current status" title="The road ahead" brush="road" />
+        <ol className="road" data-reveal style={{ "--prog": prog } as CSSProperties}>
           {ROADMAP.map((s, i) => (
-            <div key={s.title} className={`stop panel${s.status === "closed" ? " done" : ""}${s.status === "summit" ? " star" : ""} rv`}>
-              <div className="bn">{String(i + 1).padStart(2, "0")}</div>
-              <div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </div>
-              <StopStatus status={s.status} />
-            </div>
+            <li key={s.title} className={`stop${s.status === "closed" ? " done" : ""}${s.status === "next" ? " next" : ""}`} style={{ "--d": i } as CSSProperties} aria-current={s.status === "next" ? "step" : undefined}>
+              <span className="pin" aria-hidden="true">
+                {s.status === "next" ? (
+                  <svg viewBox="0 0 100 70">
+                    <MarkContent noLabel />
+                  </svg>
+                ) : (
+                  <i />
+                )}
+              </span>
+              <p className="n">Phase {String(i + 1).padStart(2, "0")}</p>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+              <span className="state">{STATE[s.status]}</span>
+            </li>
           ))}
-        </div>
-        <p className="rv" style={{ color: "var(--mute)", marginTop: 18, fontSize: ".85rem" }}>
-          Dates will be announced on our official channels.
-        </p>
+        </ol>
+        <p className="fine">Dates will be announced on our official channels</p>
       </div>
     </section>
   );
@@ -52,26 +48,16 @@ export function Memories() {
   return (
     <section className="s" id="memories" data-t="Memories">
       <div className="w">
-        <div className="head">
-          <div>
-            <div className="kick rv">
-              <b>05</b> Our memories
-            </div>
-            <h2 className="rv" style={{ margin: 0 }}>
-              Relive <Fire style={{ fontSize: "1.04em" }}>RTL 2.0</Fire>
-            </h2>
-          </div>
-          <a className="bt b rv" href="http://facebook.com/ITlegacySL" target="_blank" rel="noopener">
-            More on Facebook ↗
+        <SectionHead idx="05" label="Our memories" title="Moments from past editions" />
+        <PhotoChapters />
+        <div className="mem-foot">
+          <p>Relive the moments from our journey together</p>
+          <a className="bt g" href="http://facebook.com/ITlegacySL" target="_blank" rel="noopener">
+            See more photos on Facebook
+            <svg className="arr" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" />
+            </svg>
           </a>
-        </div>
-        <div className="mem rv">
-          {MEMORIES.map((m) => (
-            <a key={m.src} href={m.href} target="_blank" rel="noopener">
-              {/* eslint-disable-next-line @next/next/no-img-element -- plain img keeps the exact object-fit grid styling */}
-              <img src={m.src} alt="Road to Legacy 2.0 moment" loading="lazy" />
-            </a>
-          ))}
         </div>
       </div>
     </section>
@@ -82,26 +68,15 @@ export function Sessions() {
   return (
     <section className="s" id="sessions" data-t="Sessions">
       <div className="w">
-        <div className="kick rv">
-          <b>06</b> Sessions
-        </div>
-        <h2 className="rv">
-          Last time <Fire style={{ fontSize: "1.04em" }}>on the road</Fire>
-        </h2>
-        <p className="lead rv">A look at the RTL 2.0 lineup: industry experts across software, security, games and more. The RTL 3.0 lineup will be announced soon.</p>
-        <div className="ses">
-          {SESSIONS.map((s) => (
-            <div key={s.title} className="panel lift rv">
-              <span className="co">{s.company}</span>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-            </div>
-          ))}
-        </div>
-        <div className="note rv">
-          <i className="dot" />
-          RTL 3.0 sessions — announcing soon
-        </div>
+        <SectionHead
+          idx="06"
+          label="Sessions"
+          title="Last time on the road"
+          brush="road"
+          tone="blue"
+          lead="The RTL 2.0 lineup: industry experts across software, security, games and more. The RTL 3.0 lineup will be announced soon."
+        />
+        <SessionList />
       </div>
     </section>
   );

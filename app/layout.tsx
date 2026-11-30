@@ -11,19 +11,19 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#020818",
+  themeColor: "#130c26",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
-        {/* Same Google Fonts stylesheet as the original static page, so type renders identically. */}
+        {/* Inter Tight for everything, JetBrains Mono for figures, Montserrat only inside the logo wordmark (as in the brand logo). */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,700;0,800;0,900;1,800;1,900&family=Exo+2:wght@500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Montserrat:wght@600;700;800&display=swap"
         />
       </head>
       <body>{children}</body>

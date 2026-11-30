@@ -1,83 +1,77 @@
-import { Fragment } from "react";
-import { Chrome, Fire, Logo, UsjCog } from "../Brand";
+import HeroFlyers from "../HeroFlyers";
 import RegisterButton from "../RegisterButton";
-import { TAPES, WHATSAPP } from "@/lib/content";
+import { LOGO_ROW, WHATSAPP } from "@/lib/content";
+
+// Each headline word rises out of its own mask once the loader lifts.
+function Words({ text, from = 0 }: { text: string; from?: number }) {
+  return (
+    <>
+      {text.split(" ").map((w, i) => (
+        <span key={i} className="wm-mask">
+          <span style={{ transitionDelay: `${(from + i) * 60}ms` }}>{w}</span>
+        </span>
+      ))}
+    </>
+  );
+}
 
 export function Hero() {
   return (
     <section id="hero" data-t="Home">
-      <Logo />
-      <h1 className="big" aria-label="RTL 3.0">
-        <Chrome>RTL3.0</Chrome>
-      </h1>
-      <p className="sub" aria-label="Coming soon">
-        <Fire>Coming soon</Fire>
-      </p>
-      <p className="lead" style={{ margin: "14px auto 0", maxWidth: 620, color: "#d5e3ff" }}>
-        Welcome to RTL — where innovation, collaboration and growth bring tech minds together. Join us in shaping the future of technology.
-      </p>
-      <div className="cta">
-        <RegisterButton />
-        <a className="bt b" href={WHATSAPP} target="_blank" rel="noopener">
-          Join the network
-        </a>
-      </div>
-      <div className="hero-meta">
-        <span>
-          Status · <b><span className="x">●</span> OC applications closed</b>
-        </span>
-        <span>
-          Next · <b>Delegate registration</b>
-        </span>
-        <span>
-          By · <b>IEEE SB USJ × IT Legacy</b>
-        </span>
+      <div className="hero-in">
+        <div className="hero-copy">
+          <p className="label rise">IEEE Student Branch of USJ and IT Legacy</p>
+          <h1 className="title" aria-label="Road to Legacy 3.0">
+            <span aria-hidden="true">
+              <Words text="Road to Legacy" />
+              <span className="wm-mask acc">
+                <span style={{ transitionDelay: "180ms" }}>3.0</span>
+              </span>
+            </span>
+          </h1>
+          <p className="lead hero-sub rise">
+            A summit where first-year IT undergraduates from USJ, UOC, UOM and UoK meet industry leaders and plan the next three to four years of
+            university life
+          </p>
+          <div className="cta rise">
+            <RegisterButton />
+            <a className="bt g" href={WHATSAPP} target="_blank" rel="noopener">
+              Join the network
+              <svg className="arr" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" />
+              </svg>
+            </a>
+          </div>
+          <div className="meta rise">
+            <div>
+              Organizing committee<b>Applications closed</b>
+            </div>
+            <div>
+              Delegate registration<b>Opens soon</b>
+            </div>
+          </div>
+        </div>
+        <div className="hero-art rise">
+          <HeroFlyers />
+        </div>
       </div>
     </section>
   );
 }
 
-// White organizer strip, like the poster footers.
-export function Strip() {
+export function LogoRow() {
   return (
-    <div className="strip">
-      <div className="tab">
-        <div className="usj">
-          <UsjCog />
-          <div>
-            <b>University of Sri Jayewardenepura</b>
-            <span>IEEE Student Branch</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function TapeText({ items }: { items: string[] }) {
-  // Rendered twice so the marquee can loop seamlessly at -50%.
-  const run = [...items, ...items];
-  return (
-    <div>
-      {run.map((x, i) => (
-        <Fragment key={i}>
-          <span>{x}</span>
-          <em>|</em>
-        </Fragment>
-      ))}
-    </div>
-  );
-}
-
-// Crossing ribbons, after the "Applications Open" poster.
-export function Tapes() {
-  return (
-    <div className="tapes" aria-hidden="true">
-      <div className="tape t1">
-        <TapeText items={TAPES.top} />
-      </div>
-      <div className="tape t2">
-        <TapeText items={TAPES.bottom} />
+    <div className="logos">
+      <div className="w">
+        <p className="label">Organized with</p>
+        <ul>
+          {LOGO_ROW.map((l) => (
+            <li key={l.src}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={l.src} alt={l.alt} className={[l.raw && "raw", l.tall && "tall"].filter(Boolean).join(" ") || undefined} />
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

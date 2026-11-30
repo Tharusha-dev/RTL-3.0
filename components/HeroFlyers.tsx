@@ -1,14 +1,22 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { MarkContent } from "./Brand";
 import { FLYERS } from "@/lib/content";
 import { prefersReducedMotion } from "@/lib/fx";
 
-// Hero moment, after the RTL speaker flyers: three speaker cards with painted coral and blue strokes
-// that draw in and keep "boiling" like a hand-made print. The centre card cycles through the RTL 2.0 speakers.
+// Hero moment, after the RTL speaker flyers: three speaker cards with painted coral and blue strokes.
+// The centre card cycles through the RTL 2.0 speakers.
+//
+// Performance: the rough brush edge is an SVG noise filter, which is expensive to recompute live.
+// Each card's strokes are therefore baked into small standalone SVG images, one per noise seed.
+// The browser rasterises each image once; the "boil" only flips which seed's frame is visible
+// (a data attribute on the container, no React re-render), and only while the hero is on screen.
+// The images stay vector, so they remain sharp at every card size.
 
 const CYCLE = 3600;
+const BOIL = 160;
+const SEEDS = [1, 2, 3];
 
 // Two brush paths per card, varied by index so no two cards share a stroke.
 function strokes(i: number) {
@@ -19,26 +27,81 @@ function strokes(i: number) {
   ];
 }
 
+const FRONT = "M 250 470 C 300 400 230 360 330 300";
+
+// A self-contained SVG (own filter, dither pattern and mask) as a data URL.
+function strokeImage(paths: { d: string; color: string; width: number; dither?: boolean }[], seed: number) {
+  const body = paths
+    .map(
+      (p) =>
+        `<path d="${p.d}" fill="none" stroke="${p.color}" stroke-width="${p.width}" stroke-linecap="round"${p.dither ? ' mask="url(#m)"' : ""}/>`
+    )
+    .join("");
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 450" width="360" height="450" preserveAspectRatio="none">` +
+    `<defs><filter id="b" x="-10%" y="-10%" width="120%" height="120%">` +
+    `<feTurbulence type="fractalNoise" baseFrequency="0.035 0.09" numOctaves="2" seed="${seed}" result="n"/>` +
+    `<feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G"/></filter>` +
+    `<pattern id="d" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fff"/><circle cx="3" cy="3" r="1.3" fill="#000"/></pattern>` +
+    `<mask id="m" maskUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="600"><rect x="-50" y="-50" width="500" height="600" fill="url(#d)"/></mask></defs>` +
+    `<g filter="url(#b)">${body}</g></svg>`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}
+
 export default function HeroFlyers() {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [seed, setSeed] = useState(2);
+  const root = useRef<HTMLDivElement>(null);
   const hover = useRef(false);
   const n = FLYERS.length;
+
+  // bake every card's frames once
+  const frames = useMemo(
+    () =>
+      FLYERS.map((_, k) => {
+        const [a, b] = strokes(k);
+        return SEEDS.map((seed) => ({
+          back: strokeImage(
+            [
+              { d: a, color: "#fc6444", width: 30 },
+              { d: b, color: "#0088ff", width: 24, dither: true },
+            ],
+            seed
+          ),
+          front: strokeImage([{ d: FRONT, color: "#fc6444", width: 14, dither: true }], seed),
+        }));
+      }),
+    []
+  );
+
+  // visible = hero on screen and the tab in front; both the cycle and the boil stop otherwise
+  const visible = useRef(true);
+  useEffect(() => {
+    const el = root.current!;
+    const io = new IntersectionObserver(([e]) => (visible.current = e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   // cycle the centre card
   useEffect(() => {
     if (paused || prefersReducedMotion()) return;
     const t = setInterval(() => {
-      if (!hover.current) setI((x) => (x + 1) % n);
+      if (!hover.current && visible.current && !document.hidden) setI((x) => (x + 1) % n);
     }, CYCLE);
     return () => clearInterval(t);
   }, [paused, n]);
 
-  // the "boil": swap the noise seed a few times a second so the strokes shimmer like print
+  // the boil: flip the visible seed frame directly on the DOM (no React render)
   useEffect(() => {
     if (paused || prefersReducedMotion()) return;
-    const t = setInterval(() => setSeed((s) => (s % 3) + 1), 160);
+    const el = root.current!;
+    let s = 0;
+    const t = setInterval(() => {
+      if (!visible.current || document.hidden) return;
+      s = (s + 1) % SEEDS.length;
+      el.dataset.seed = String(s);
+    }, BOIL);
     return () => clearInterval(t);
   }, [paused]);
 
@@ -51,37 +114,18 @@ export default function HeroFlyers() {
   };
 
   return (
-    <div className="flyers" onPointerEnter={() => (hover.current = true)} onPointerLeave={() => (hover.current = false)}>
-      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
-        <defs>
-          {/* rough brush edge: noise displaces the stroke outline; the seed changes for the boil */}
-          <filter id="brush" x="-10%" y="-10%" width="120%" height="120%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.035 0.09" numOctaves="2" seed={seed} result="n" />
-            <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" />
-          </filter>
-          {/* dithered texture inside the strokes, like the halftone on the flyers */}
-          <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
-            <rect width="6" height="6" fill="#fff" />
-            <circle cx="3" cy="3" r="1.3" fill="#000" />
-          </pattern>
-          <mask id="dither" maskContentUnits="userSpaceOnUse">
-            <rect x="-50" y="-50" width="500" height="600" fill="url(#dots)" />
-          </mask>
-        </defs>
-      </svg>
-
-      <div className="flyer-stack" aria-live="off">
+    <div className="flyers" ref={root} data-seed="0" onPointerEnter={() => (hover.current = true)} onPointerLeave={() => (hover.current = false)}>
+      <div className="flyer-stack">
         {FLYERS.map((f, k) => {
           const p = pos(k);
-          const [a, b] = strokes(k);
           return (
-            <article key={f.name} className={`flyer f-${p}`} aria-hidden={p !== "c"} style={{ "--k": k } as React.CSSProperties}>
-              <svg className="fl-strokes back" viewBox="0 0 360 450" preserveAspectRatio="none" aria-hidden="true">
-                <g filter="url(#brush)">
-                  <path d={a} className="st coral" pathLength={1} />
-                  <path d={b} className="st blue" pathLength={1} mask="url(#dither)" />
-                </g>
-              </svg>
+            <article key={f.name} className={`flyer f-${p}`} aria-hidden={p !== "c"}>
+              <div className="fl-art back" aria-hidden="true">
+                {frames[k].map((fr, s) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={s} className={`fr fr-${s}`} src={fr.back} alt="" decoding="async" />
+                ))}
+              </div>
               <header className="fl-top">
                 <span className="fl-brand">
                   <svg viewBox="0 0 100 70" aria-hidden="true">
@@ -98,11 +142,12 @@ export default function HeroFlyers() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={f.photo} alt={p === "c" ? `${f.name}, ${f.role}` : ""} />
               </figure>
-              <svg className="fl-strokes front" viewBox="0 0 360 450" preserveAspectRatio="none" aria-hidden="true">
-                <g filter="url(#brush)">
-                  <path d={`M 250 470 C 300 400 230 360 330 300`} className="st coral thin" pathLength={1} mask="url(#dither)" />
-                </g>
-              </svg>
+              <div className="fl-art front" aria-hidden="true">
+                {frames[k].map((fr, s) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={s} className={`fr fr-${s}`} src={fr.front} alt="" decoding="async" />
+                ))}
+              </div>
             </article>
           );
         })}

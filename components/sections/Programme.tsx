@@ -19,7 +19,7 @@ export function Roadmap() {
     <section className="s" id="roadmap" data-t="Roadmap">
       <div className="w">
         <SectionHead idx="04" label="Current status" title="The road ahead" brush="road" />
-        <ol className="road" data-reveal style={{ "--prog": prog } as CSSProperties}>
+        <ol className="road" data-reveal style={{ "--prog": prog, "--n": ROADMAP.length } as CSSProperties}>
           {ROADMAP.map((s, i) => (
             <li key={s.title} className={`stop${s.status === "closed" ? " done" : ""}${s.status === "next" ? " next" : ""}`} style={{ "--d": i } as CSSProperties} aria-current={s.status === "next" ? "step" : undefined}>
               <span className="pin" aria-hidden="true">

@@ -34,7 +34,8 @@ p{margin:0}
 .logo{display:inline-flex;flex-direction:column;align-items:center;line-height:1;user-select:none}
 .logo svg{width:var(--lw,84px);height:auto;overflow:visible}
 .logo .tx{display:flex;flex-direction:column;align-items:stretch}
-.logo .wm{font:800 calc(var(--lw,84px)*.33)/1 var(--brand);letter-spacing:-.01em;color:var(--paper);margin-top:-.02em}
+.logo .wm{font:800 calc(var(--lw,84px)*.215)/1 var(--brand);letter-spacing:-.01em;color:var(--paper);margin-top:-.12em}
+.logo .wm2{margin-top:.04em}
 .logo .wm span{display:inline-block;background:var(--blue);color:var(--paper);font:700 .6em/1 var(--brand);letter-spacing:.35em;padding:.2em .1em .2em .45em;vertical-align:.18em;margin-left:.15em}
 .logo .wm2{align-self:flex-end;margin-top:.04em;margin-right:.1em}
 
@@ -125,18 +126,16 @@ h1.title{font:500 clamp(44px,6.2vw,84px)/1.02 var(--sans);letter-spacing:-.03em;
 .fl-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(.7) contrast(1.08) brightness(.95);
   -webkit-mask:linear-gradient(180deg,transparent 0%,#000 22%);mask:linear-gradient(180deg,transparent 0%,#000 22%)}
 .fl-photo::after{content:"";position:absolute;inset:0;background:var(--navy);mix-blend-mode:color;opacity:.45}
-.fl-strokes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.fl-strokes.back{z-index:0}
-.fl-strokes.front{z-index:3}
-.st{fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
-.st.coral{stroke:var(--coral);stroke-width:30}
-.st.blue{stroke:var(--blue);stroke-width:24}
-.st.thin{stroke-width:14}
-.ready .flyer .st{animation:draw 1.4s var(--ease) forwards,flow 9s linear 1.4s infinite}
-.ready .flyer .st.blue{animation-delay:.25s,1.65s}
-.ready .flyer .st.thin{animation-delay:.5s,1.9s}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes flow{0%{stroke-dashoffset:0}50%{stroke-dashoffset:-.06}100%{stroke-dashoffset:0}}
+/* baked brush strokes: three pre-rendered seed frames per layer; the container's data-seed picks one */
+.fl-art{position:absolute;inset:0;pointer-events:none}
+.fl-art.back{z-index:0}
+.fl-art.front{z-index:3}
+.fl-art .fr{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+.flyers[data-seed="0"] .fr-0,.flyers[data-seed="1"] .fr-1,.flyers[data-seed="2"] .fr-2{visibility:visible}
+/* paint-in: the strokes sweep in once after the loader */
+.fl-art{clip-path:inset(0 100% 0 0)}
+.ready .fl-art{clip-path:inset(0 0 0 0);transition:clip-path 1.3s var(--ease) .2s}
+.ready .fl-art.front{transition-delay:.5s}
 .fl-pause{position:absolute;right:12px;bottom:12px;z-index:5;width:32px;height:32px;border-radius:50%;border:1px solid var(--line-2);background:var(--ink);color:var(--t2);display:grid;place-items:center;cursor:pointer;transition:color .15s var(--ease),border-color .15s var(--ease)}
 .fl-pause svg{width:14px;height:14px;fill:currentColor}
 .fl-pause:hover{color:var(--t1);border-color:rgba(244,246,252,.4)}
@@ -145,11 +144,11 @@ h1.title{font:500 clamp(44px,6.2vw,84px)/1.02 var(--sans);letter-spacing:-.03em;
 /* ---------- logo row ---------- */
 .logos{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:32px var(--pad)}
 .logos .w{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:24px 48px}
-.logos ul{display:flex;align-items:center;justify-content:space-between;gap:24px 32px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
-.logos img{height:24px;width:auto;opacity:.64;filter:brightness(0) invert(1)}
+.logos ul{display:flex;align-items:center;justify-content:flex-start;gap:32px 56px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.logos img{height:36px;width:auto;opacity:.72;filter:brightness(0) invert(1)}
 .logos img.raw{filter:none}
-.logos img.tall{height:32px}
-@media(max-width:860px){.logos .w{grid-template-columns:1fr}.logos ul{justify-content:flex-start}}
+.logos img.tall{height:56px}
+@media(max-width:860px){.logos .w{grid-template-columns:1fr}.logos ul{gap:24px 32px}.logos img{height:28px}.logos img.tall{height:44px}}
 
 /* ---------- sections ---------- */
 section.s{position:relative;padding:clamp(80px,10vw,128px) var(--pad) 0}
@@ -197,12 +196,15 @@ section.s{position:relative;padding:clamp(80px,10vw,128px) var(--pad) 0}
 .campus{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .campus .col{display:flex;flex-direction:column;gap:12px}
 .campus b{font:500 56px/1 var(--sans);letter-spacing:-.03em}
-.campus p{color:var(--t2);font-size:15px;line-height:22px;max-width:20ch}
+.campus p{color:var(--t3);font-size:14px;line-height:20px;max-width:24ch}
+.campus p.cm{color:var(--t1);font-size:16px;line-height:22px;font-weight:500;margin-top:4px}
+.campus p.role{color:var(--coral);font-size:13px;margin-top:auto;padding-top:8px}
+.campus .col{min-height:200px}
 @media(max-width:960px){.campus{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.campus b{font-size:40px}}
 
 /* roadmap */
-.road{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;list-style:none;margin:0;padding:0}
+.road{position:relative;display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:24px;list-style:none;margin:0;padding:0}
 .road::before{content:"";position:absolute;left:0;right:0;top:11px;height:1px;background:var(--line-2)}
 .road::after{content:"";position:absolute;left:0;top:11px;height:1px;width:var(--prog,25%);background:var(--coral)}
 .stop{position:relative;padding-top:48px}
@@ -375,4 +377,4 @@ footer .logo{--lw:56px}
 .motion .bw-s path{stroke-dashoffset:1;transition:stroke-dashoffset .9s .35s var(--ease)}
 .motion .in .bw-s path{stroke-dashoffset:0}
 
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise,.wm-mask>span{opacity:1;transform:none}.st,.ca{stroke-dashoffset:0}#ld{display:none}.chapters{height:auto}.chapters-pin{position:static;height:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise,.wm-mask>span{opacity:1;transform:none}.ca{stroke-dashoffset:0}.fl-art{clip-path:none}#ld{display:none}.chapters{height:auto}.chapters-pin{position:static;height:auto}}

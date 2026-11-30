@@ -1,4 +1,5 @@
-export const WHATSAPP = "https://chat.whatsapp.com/DpmeAHbJwSfHa6WPk45m1V";
+// RTL 3.0 delegate WhatsApp group
+export const WHATSAPP = "https://chat.whatsapp.com/FUEnBoeTh5z7urAB4RrgyN?s=cl&p=a&iam=2";
 
 export const NAV_LINKS = [
   { href: "#about", label: "About" },
@@ -22,11 +23,12 @@ export const MENU_LINKS = [
   { href: "#contact", label: "Contact" },
 ];
 
+// The organizing committee from each university (from the official RTL 3.0 description).
 export const CAMPUSES = [
-  { code: "USJ", name: "University of Sri Jayewardenepura" },
-  { code: "UOC", name: "University of Colombo" },
-  { code: "UOM", name: "University of Moratuwa" },
-  { code: "UoK", name: "University of Kelaniya" },
+  { code: "USJ", name: "University of Sri Jayewardenepura", committee: "IEEE Student Branch", role: "Organizer" },
+  { code: "UoC", name: "University of Colombo", committee: "ACM Student Chapter of UCSC", role: "In collaboration" },
+  { code: "UoM", name: "University of Moratuwa", committee: "AIESEC in the University of Moratuwa", role: "In collaboration" },
+  { code: "UoK", name: "University of Kelaniya", committee: "IEEE Student Branch", role: "In collaboration" },
 ];
 
 export type Stop = {
@@ -38,7 +40,6 @@ export type Stop = {
 export const ROADMAP: Stop[] = [
   { title: "Organizing committee applications", text: "OC applications are no longer open. Thank you to everyone who applied.", status: "closed" },
   { title: "Delegate registration", text: "First-year undergraduates secure their place at the summit.", status: "next" },
-  { title: "Skill-building sessions", text: "Workshops that prepare delegates before the main event.", status: "upcoming" },
   { title: "Road to Legacy 3.0", text: "The flagship event: industry leaders, mentors and the whole community.", status: "summit" },
 ];
 
@@ -138,14 +139,14 @@ export const SESSIONS: { company: string; title: string; text: string; speakers:
 ];
 
 export const FAQS = [
-  { q: "What is Road to Legacy?", a: "Road to Legacy is an event designed to bridge the gap between industry leaders and aspiring IT professionals, giving students valuable insights, essential skills and career guidance." },
-  { q: "What is the purpose of Road to Legacy?", a: "To help first-year undergraduates shape their university journey with purpose, and to build lasting connections across universities." },
-  { q: "Who can attend?", a: "Road to Legacy is built for first-year undergraduates passionate about Information Technology. Delegate registration details will be shared when registration opens." },
+  { q: "What is Road to Legacy 3.0?", a: "Road to Legacy 3.0 is a career guidance and knowledge-sharing event organised by the IEEE Student Branch of the University of Sri Jayewardenepura." },
+  { q: "What will I get out of it?", a: "Through industry-led sessions, interactive activities and networking opportunities, it helps undergraduates explore career paths and prepare for their future in the IT industry." },
+  { q: "Who can attend?", a: "Undergraduates who want to build a career in the IT industry. Delegate registration details will be shared when registration opens." },
   {
     q: "Who are the collaboration partners?",
-    a: "Road to Legacy 3.0 is organized by the IEEE Student Branch of the University of Sri Jayewardenepura, together with students from the University of Colombo and the University of Moratuwa, and in collaboration with the IEEE Student Branch of the University of Kelaniya.",
+    a: "Road to Legacy 3.0 is organised by the IEEE Student Branch of the University of Sri Jayewardenepura, in collaboration with AIESEC in the University of Moratuwa, the ACM Student Chapter of UCSC, and the IEEE Student Branch of the University of Kelaniya.",
   },
-  { q: "What is IT Legacy?", a: "A community of IT students from UOM, USJ and UOC, united to explore technology, innovation and collaboration. For RTL 3.0 the community grows to include the University of Kelaniya." },
+  { q: "What is IT Legacy?", a: "A community of IT students from UOM, USJ and UOC, united to explore technology, innovation and collaboration." },
   { q: "When does registration open?", a: "Delegate registration is coming soon. Follow IT Legacy and the IEEE Student Branch of USJ on social media so you don't miss it." },
 ];
 
@@ -173,8 +174,7 @@ export const PARTNER_GROUPS: { title: string; items: Partner[] }[] = [
   {
     title: "In collaboration with",
     items: [
-      // No logo file for CS in the brand package yet; shown as text until one is added.
-      { name: "CS" },
+      { name: "AIESEC in the University of Moratuwa", logo: `${P}/aiesec-uom.png`, badge: true },
       { name: "University of Kelaniya IEEE Student Branch", logo: `${P}/uok-ieee-sb.png` },
       { name: "ACM Student Chapter, University of Colombo School of Computing", logo: `${P}/acm-ucsc.svg` },
     ],
@@ -182,8 +182,9 @@ export const PARTNER_GROUPS: { title: string; items: Partner[] }[] = [
 ];
 
 // Logo row under the hero, shown in white. `raw` logos are already white and skip the white-out filter.
-export const LOGO_ROW: { src: string; alt: string; raw?: boolean; tall?: boolean }[] = [
-  { src: "/assets/logos/ieee-logo-white.png", alt: "IEEE Student Branch, University of Sri Jayewardenepura", raw: true, tall: true },
+export const LOGO_ROW: { src: string; alt: string; raw?: boolean; tall?: boolean; big?: boolean }[] = [
+  { src: "/assets/logos/usj-ieee-sb-white.png", alt: "IEEE Student Branch, University of Sri Jayewardenepura", raw: true },
+  { src: `${P}/aiesec-uom-white.png`, alt: "AIESEC in the University of Moratuwa", raw: true, tall: true },
   { src: `${P}/uok-ieee-sb-white.png`, alt: "IEEE Student Branch, University of Kelaniya", raw: true },
   { src: `${P}/ieee-yp.png`, alt: "IEEE Young Professionals", tall: true },
   { src: `${P}/ieee-foundation.png`, alt: "IEEE Foundation" },
@@ -197,7 +198,7 @@ export const SOCIALS = [
   { icon: "i-ig", href: "http://instagram.com/itlegacy.team", name: "Instagram", handle: "@itlegacy.team" },
   { icon: "i-fb", href: "http://facebook.com/ITlegacySL", name: "Facebook", handle: "IT Legacy SL" },
   { icon: "i-in", href: "http://linkedin.com/company/it-legacy", name: "LinkedIn", handle: "IT Legacy" },
-  { icon: "i-wa", href: WHATSAPP, name: "WhatsApp", handle: "Join the network" },
+  { icon: "i-wa", href: WHATSAPP, name: "WhatsApp", handle: "Join the RTL 3.0 delegate group" },
 ];
 
 export type Organizer = { name: string; role: string; photo?: string; email?: string; linkedin?: string };

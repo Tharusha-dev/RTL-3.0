@@ -20,7 +20,7 @@ export function Hero() {
     <section id="hero" data-t="Home">
       <div className="hero-in">
         <div className="hero-copy">
-          <p className="label rise">IEEE Student Branch of USJ and IT Legacy</p>
+          <p className="label rise">Organised by the IEEE Student Branch of USJ</p>
           <h1 className="title" aria-label="Road to Legacy 3.0">
             <span aria-hidden="true">
               <Words text="Road to Legacy" />
@@ -30,13 +30,13 @@ export function Hero() {
             </span>
           </h1>
           <p className="lead hero-sub rise">
-            A summit where first-year IT undergraduates from USJ, UOC, UOM and UoK meet industry leaders and plan the next three to four years of
-            university life
+            A career guidance and knowledge-sharing event that helps undergraduates explore career paths and prepare for their future in the IT
+            industry
           </p>
           <div className="cta rise">
             <RegisterButton />
             <a className="bt g" href={WHATSAPP} target="_blank" rel="noopener">
-              Join the network
+              Join the delegate group
               <svg className="arr" viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M3 8h10M9 4l4 4-4 4" />
               </svg>
@@ -48,6 +48,9 @@ export function Hero() {
             </div>
             <div>
               Delegate registration<b>Opens soon</b>
+            </div>
+            <div>
+              In collaboration with<b>AIESEC UoM, ACM UCSC and IEEE SB UoK</b>
             </div>
           </div>
         </div>
@@ -68,7 +71,7 @@ export function LogoRow() {
           {LOGO_ROW.map((l) => (
             <li key={l.src}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={l.src} alt={l.alt} className={[l.raw && "raw", l.tall && "tall"].filter(Boolean).join(" ") || undefined} />
+              <img src={l.src} alt={l.alt} className={[l.raw && "raw", l.tall && "tall", l.big && "big"].filter(Boolean).join(" ") || undefined} />
             </li>
           ))}
         </ul>

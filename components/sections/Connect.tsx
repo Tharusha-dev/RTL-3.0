@@ -119,7 +119,7 @@ export function Footer() {
         <div className="pow">
           Powered by
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/logos/ieee-logo-white.png" alt="IEEE Student Branch, University of Sri Jayewardenepura" />
+          <img src="/assets/logos/usj-ieee-sb-white.png" alt="IEEE Student Branch, University of Sri Jayewardenepura" style={{ height: 30 }} />
           and
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/assets/logos/LogoXSmall.png" alt="IT Legacy" style={{ height: 24 }} />

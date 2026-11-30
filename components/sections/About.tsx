@@ -17,7 +17,7 @@ export function About() {
               Your guide to the next three to four years of university life
             </h2>
             <p className="lead" style={{ marginTop: 16 }}>
-              Road to Legacy brings first-year undergraduates who care about Information Technology into one room with industry leaders, and with peers from other universities.
+              Through industry-led sessions, interactive activities and networking opportunities, Road to Legacy helps undergraduates explore career paths and prepare for their future in the IT industry.
             </p>
           </div>
           <div className="facts">
@@ -103,13 +103,15 @@ export function Community() {
           label="IT Legacy"
           title="Four campuses, one community"
           brush="community"
-          lead="IT Legacy brings IT students together to explore technology, innovation and collaboration. Road to Legacy is its flagship event, organized with the IEEE Student Branch of the University of Sri Jayewardenepura."
+          lead="Road to Legacy 3.0 is organised by the IEEE Student Branch of the University of Sri Jayewardenepura, in collaboration with AIESEC in the University of Moratuwa, the ACM Student Chapter of UCSC, and the IEEE Student Branch of the University of Kelaniya."
         />
         <div className="campus">
           {CAMPUSES.map((c, i) => (
             <div key={c.code} className="col" data-reveal style={{ "--d": i } as React.CSSProperties}>
               <b>{c.code}</b>
+              <p className="cm">{c.committee}</p>
               <p>{c.name}</p>
+              <p className="role">{c.role}</p>
             </div>
           ))}
         </div>

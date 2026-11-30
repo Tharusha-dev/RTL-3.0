@@ -1,11 +1,21 @@
 import type { ReactNode } from "react";
 
-// Logo rays: wedges fanning up from the base, clipped to the triangle.
-export const RAYS = Array.from({ length: 13 }, (_, i) => {
-  const N = 13, ox = 50, oy = 64, R = 120;
-  const a0 = Math.PI * (i / N), a1 = Math.PI * ((i + 0.68) / N);
-  const p = (a: number) => `${(ox - Math.cos(a) * R).toFixed(1)} ${(oy - Math.sin(a) * R).toFixed(1)}`;
-  return `M${ox} ${oy}L${p(a0)}L${p(a1)}Z`;
+// Logo rays, measured from the official RTL logo (brand package logo.png):
+// 16 rays, 11.147° apart and symmetric about the vertical (so a gap runs down the centre).
+// Every ray aims at a point just below the base and starts as a sharp tip 13.7 units out from it,
+// widening at a fixed rate; the open space around that point is where "3.0" sits.
+// Units: the triangle spans x 3–97 and y 2–70.3 in a 100×80 box.
+const O = { x: 50, y: 72.1 };
+const TIP = 13.74;
+const SPREAD = 0.0975;
+export const RAYS = Array.from({ length: 16 }, (_, i) => {
+  const t = ((90 + (i - 7.5) * 11.147) * Math.PI) / 180;
+  const u = { x: Math.cos(t), y: -Math.sin(t) };
+  const n = { x: Math.sin(t), y: Math.cos(t) };
+  const d = 120;
+  const h = (d - TIP) * SPREAD;
+  const f = (v: number) => v.toFixed(2);
+  return `M${f(O.x + u.x * TIP)} ${f(O.y + u.y * TIP)}L${f(O.x + u.x * d + n.x * h)} ${f(O.y + u.y * d + n.y * h)}L${f(O.x + u.x * d - n.x * h)} ${f(O.y + u.y * d - n.y * h)}Z`;
 });
 
 export function MarkContent({ animate = false, noLabel = false }: { animate?: boolean; noLabel?: boolean }) {
@@ -17,7 +27,7 @@ export function MarkContent({ animate = false, noLabel = false }: { animate?: bo
         ))}
       </g>
       {!noLabel && (
-        <text x="50" y="77" textAnchor="middle" fontFamily="Montserrat,sans-serif" fontWeight="800" fontSize="13" fill="#f4f6fc">
+        <text x="50" y="68" textAnchor="middle" fontFamily="Montserrat,sans-serif" fontWeight="800" fontSize="12.5" fill="#f4f6fc">
           3.0
         </text>
       )}
@@ -42,7 +52,7 @@ export function Sprites() {
           <stop offset="1" stopColor="#fc6444" />
         </linearGradient>
         <clipPath id="tri">
-          <path d="M50 2 L97 66 L3 66 Z" />
+          <path d="M50 2 L97 70.3 L3 70.3 Z" />
         </clipPath>
         {/* Shared brush look for strokes outside the hero: a fixed-seed rough edge and a dot dither, matching the flyer cards. */}
         <filter id="brush-s" x="-10%" y="-40%" width="120%" height="180%">

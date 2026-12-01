@@ -14,7 +14,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:92px}
-body{margin:0;color:var(--t1);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+body{margin:0;color:var(--t1);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;
   background:var(--ink) linear-gradient(90deg,var(--ink) 0%,var(--navy) 50%,var(--ink) 100%) fixed}
 main,footer,nav{position:relative;z-index:2}
 /* binary field: faint 0/1 grid fixed behind the page (components/BinaryField.tsx) */

@@ -2,12 +2,12 @@ import Link from "next/link";
 import { SectionHead } from "./Head";
 import { FAQS, PARTNER_GROUPS, SOCIALS, TEAM, WHATSAPP } from "@/lib/content";
 
-export function Faq() {
+export function Faq({ idx = "07" }: { idx?: string }) {
   return (
     <section className="s" id="faq" data-t="FAQ">
       <div className="w faq-wrap">
         <p className="label">
-          <b>07</b>FAQ
+          <b>{idx}</b>FAQ
         </p>
         <div>
           <h2 className="h2">Questions first-years ask</h2>
@@ -30,11 +30,11 @@ export function Faq() {
   );
 }
 
-export function Partners() {
+export function Partners({ idx = "08" }: { idx?: string }) {
   return (
     <section className="s" id="partners" data-t="Partners">
       <div className="w">
-        <SectionHead idx="08" label="Partners" title="The organizations behind RTL 3.0" />
+        <SectionHead idx={idx} label="Partners" title="The organizations behind RTL 3.0" />
         <div className="groups">
           {PARTNER_GROUPS.map((g) => (
             <div key={g.title} className="grp" data-reveal>
@@ -59,12 +59,12 @@ export function Partners() {
   );
 }
 
-export function Contact() {
+export function Contact({ idx = "09" }: { idx?: string }) {
   return (
     <section className="s" id="contact" data-t="Contact">
       <div className="w">
         <SectionHead
-          idx="09"
+          idx={idx}
           label="Contact"
           title="Follow IEEE SB USJ for registration news"
           brush="IEEE SB USJ"
@@ -151,7 +151,7 @@ function FooterSocialIcon({ icon }: { icon: string }) {
   }
 }
 
-export function Footer() {
+export function Footer({ base = "/" }: { base?: string }) {
   return (
     <footer className="site-footer">
       <div className="w footer-wrap">
@@ -172,19 +172,19 @@ export function Footer() {
               <h2>Explore</h2>
               <ul>
                 <li>
-                  <a href="/#about">About</a>
+                  <a href={`${base}#about`}>About</a>
                 </li>
                 <li>
                   <Link href="/register">Register</Link>
                 </li>
                 <li>
-                  <a href="/#roadmap">Roadmap</a>
+                  <a href={`${base}#roadmap`}>Roadmap</a>
                 </li>
                 <li>
-                  <a href="/#memories">Memories</a>
+                  <a href={`${base}#memories`}>Memories</a>
                 </li>
                 <li>
-                  <a href="/#sessions">Sessions</a>
+                  <a href={`${base}#sessions`}>Sessions</a>
                 </li>
               </ul>
             </div>
@@ -193,13 +193,13 @@ export function Footer() {
               <h2>Community</h2>
               <ul>
                 <li>
-                  <a href="/#community">Collaboration</a>
+                  <a href={`${base}#community`}>Collaboration</a>
                 </li>
                 <li>
-                  <a href="/#partners">Partners</a>
+                  <a href={`${base}#partners`}>Partners</a>
                 </li>
                 <li>
-                  <a href="/#faq">FAQ</a>
+                  <a href={`${base}#faq`}>FAQ</a>
                 </li>
               </ul>
             </div>

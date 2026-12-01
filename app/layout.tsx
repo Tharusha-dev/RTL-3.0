@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Sprites } from "@/components/Brand";
+import Cursor from "@/components/Cursor";
 import { KEYWORDS, ORGANIZER, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -49,6 +50,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <Sprites />
+        {/* lives in the layout so it survives page navigation instead of remounting */}
+        <Cursor />
         {children}
       </body>
     </html>

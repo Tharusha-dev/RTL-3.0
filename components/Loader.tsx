@@ -5,7 +5,7 @@ import { LOGO } from "./Brand";
 import { prefersReducedMotion } from "@/lib/fx";
 
 // Intro: the exact official logo. Its rays sweep in one by one (a 16-step mask around the base, one step per ray)
-// while the bar fills, then the wordmark and tagline fade in, then the loader lifts
+// while the bar fills (its percentage counted in binary underneath), then the wordmark and tagline fade in, then the loader lifts
 // and marks the page ready so the hero copy can rise in.
 export default function Loader() {
   const [pct, setPct] = useState(0);
@@ -38,6 +38,7 @@ export default function Loader() {
       <div className="bar">
         <i style={{ width: `${pct}%` }} />
       </div>
+      <span className="ld-bin">{pct.toString(2).padStart(8, "0")}</span>
     </div>
   );
 }

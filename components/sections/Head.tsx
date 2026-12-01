@@ -46,7 +46,11 @@ export function SectionHead({
     <div className="sh">
       <div className="label" data-reveal>
         <b>{idx}</b>
-        {label}
+        {/* the visible copy decodes from bits as it reveals (see Motion); screen readers get the plain label */}
+        <span data-decode aria-hidden="true">
+          {label}
+        </span>
+        <span className="sr">{label}</span>
       </div>
       <div>
         <h2 className="h2" data-reveal>

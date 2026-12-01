@@ -17,6 +17,26 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 body{margin:0;color:var(--t1);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;
   background:var(--ink) linear-gradient(90deg,var(--ink) 0%,var(--navy) 50%,var(--ink) 100%) fixed}
 main,footer,nav{position:relative;z-index:2}
+/* binary field: faint 0/1 grid fixed behind the page (components/BinaryField.tsx) */
+.bin-field{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+/* custom cursor (components/Cursor.tsx): mouse only; the native caret returns over text fields */
+.cur-dot,.cur-ring{position:fixed;left:0;top:0;z-index:120;pointer-events:none;opacity:0;transition:opacity .2s var(--ease)}
+.cursor-on .cur-dot,.cursor-on .cur-ring{opacity:1}
+.cursor-text .cur-dot,.cursor-text .cur-ring{opacity:0}
+.cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--coral)}
+.cur-ring{width:30px;height:30px;margin:-15px 0 0 -15px}
+.cur-ring::before{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(0,136,255,.6);
+  transition:transform .25s var(--ease),border-color .2s var(--ease),background-color .2s var(--ease)}
+.cur-ring span{position:absolute;inset:0;display:grid;place-items:center;font:400 10px/1 var(--mono);color:var(--coral);opacity:0;transition:opacity .2s var(--ease)}
+.cursor-link .cur-ring::before{transform:scale(1.5);border-color:var(--paper);background:rgba(244,246,252,.1)}
+.cursor-link .cur-ring span{opacity:1;color:var(--paper)}
+.cursor-link .cur-dot{opacity:0}
+.cursor-down .cur-ring::before{transform:scale(.8)}
+.cursor-link.cursor-down .cur-ring::before{transform:scale(1.25)}
+/* the native cursor is hidden only while the custom one is showing, so there is never a moment with no cursor */
+.has-cursor.cursor-on,.has-cursor.cursor-on *{cursor:none!important}
+.has-cursor.cursor-on :is(input:not([type=checkbox]):not([type=radio]),textarea,[contenteditable]){cursor:text!important}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 ::selection{background:var(--coral);color:var(--ink)}
@@ -46,6 +66,7 @@ p{margin:0}
 @keyframes wordin{to{--wa:1}}
 #ld .bar{width:min(240px,60vw);height:2px;background:var(--line-2);border-radius:2px;overflow:hidden}
 #ld .bar i{display:block;height:100%;width:0;background:var(--coral);transition:width .12s linear}
+#ld .ld-bin{margin-top:-20px;font:400 12px/1 var(--mono);letter-spacing:.24em;color:var(--t3)}
 
 /* ---------- nav ---------- */
 nav{position:fixed;top:0;left:0;right:0;z-index:70;height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 var(--pad);border-bottom:1px solid transparent;transition:background-color .2s var(--ease),border-color .2s var(--ease)}
@@ -105,7 +126,7 @@ h1.title{font:500 clamp(44px,6.2vw,84px)/1.02 var(--sans);letter-spacing:-.03em;
 .flyer-stack{position:absolute;inset:0}
 .flyer{position:absolute;left:50%;top:50%;width:clamp(250px,24vw,330px);aspect-ratio:4/5.4;margin:0;padding:18px 18px 0;border-radius:14px;overflow:hidden;
   background:var(--navy) linear-gradient(160deg,#1d3560 0%,var(--navy) 45%,#151f45 100%);border:1px solid var(--line-2);
-  display:flex;flex-direction:column;isolation:isolate;
+  display:flex;flex-direction:column;isolation:isolate;container-type:inline-size;
   transform:translate(-50%,-50%) translateX(var(--x,0)) translateY(var(--y,0)) scale(var(--s,1)) rotate(var(--r,0deg));opacity:var(--o,1);z-index:var(--z,1);
   transition:transform .9s var(--ease),opacity .6s var(--ease)}
 .flyer.f-c{--x:0px;--y:0px;--s:1;--r:0deg;--z:3;--o:1}
@@ -118,16 +139,18 @@ h1.title{font:500 clamp(44px,6.2vw,84px)/1.02 var(--sans);letter-spacing:-.03em;
 .fl-brand{display:flex;align-items:center;gap:6px;color:var(--t1);font-weight:500}
 .fl-brand img{width:20px;height:auto}
 .fl-chip{position:relative;z-index:2;align-self:flex-start;margin-top:16px;font:500 12px/1 var(--sans);color:var(--ink);background:var(--coral);border-radius:4px;padding:5px 8px}
-.fl-name{margin:10px 0 4px;font:500 clamp(24px,2.3vw,32px)/1.02 var(--sans);letter-spacing:-.025em;max-width:9ch;position:relative;z-index:2}
+.fl-name{margin:10px 0 4px;font:500 clamp(20px,9.6cqi,32px)/1.02 var(--sans);letter-spacing:-.025em;max-width:9ch;position:relative;z-index:2}
 .fl-role{font:400 13px/18px var(--sans);color:var(--t2);max-width:20ch;position:relative;z-index:2}
-.fl-photo{margin:auto -18px 0;height:58%;position:relative;z-index:1}
-.fl-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(.7) contrast(1.08) brightness(.95);
+/* the photo takes whatever height the text leaves (on small cards a fixed 58% overflowed and clipped the bottom, sinking the heads) */
+.fl-photo{margin:auto -18px 0;flex:1 1 0;min-height:0;max-height:58%;position:relative;z-index:1}
+.fl-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 24%;filter:grayscale(.7) contrast(1.08) brightness(.95);
   -webkit-mask:linear-gradient(180deg,transparent 0%,#000 22%);mask:linear-gradient(180deg,transparent 0%,#000 22%)}
 .fl-photo::after{content:"";position:absolute;inset:0;background:var(--navy);mix-blend-mode:color;opacity:.45}
 /* baked brush strokes: three pre-rendered seed frames per layer; the container's data-seed picks one */
+/* both stroke layers sit under the photo (z1) and text (z2), so strokes never cross a face */
 .fl-art{position:absolute;inset:0;pointer-events:none}
 .fl-art.back{z-index:0}
-.fl-art.front{z-index:3}
+.fl-art.front{z-index:0}
 .fl-art .fr{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
 .flyers[data-seed="0"] .fr-0,.flyers[data-seed="1"] .fr-1,.flyers[data-seed="2"] .fr-2{visibility:visible}
 /* paint-in: the strokes sweep in once after the loader */
@@ -361,6 +384,10 @@ body[data-footer-pulling] .page-content{translate:0 calc(-1 * var(--footer-pull,
 .footer-contact a:hover .footer-ext{color:var(--coral);transform:translate(1px,-1px)}
 .footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding:20px 0 calc(24px + env(safe-area-inset-bottom,0px));
   border-top:1px solid var(--line);color:var(--t3);font-size:13px}
+.bin-sig{margin-left:14px;font:400 12px var(--mono);letter-spacing:.06em;color:rgba(0,136,255,.55);cursor:default;white-space:nowrap}
+.bin-sig i{font-style:normal;color:var(--coral);margin-left:8px;opacity:0;transition:opacity .2s var(--ease)}
+.bin-sig:hover i{opacity:1}
+@media(max-width:560px){.bin-sig{display:block;margin:6px 0 0}}
 .footer-reveal{position:fixed;inset:auto 0 0;z-index:1;display:grid;justify-items:center;padding:clamp(16px,3vw,40px) var(--pad);
   background:var(--ink);color:var(--t1);pointer-events:none;
   clip-path:inset(max(0px,calc(100% - var(--footer-pull,0px))) 0 0);

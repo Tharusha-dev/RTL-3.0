@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import BinaryField from "@/components/BinaryField";
 import FooterReveal from "@/components/FooterReveal";
 import Nav from "@/components/Nav";
 import RegisterForm from "@/components/RegisterForm";
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
 export default function RegisterPage() {
   return (
     <>
+      <BinaryField />
       <Toast />
       <Nav />
       <div className="page-content">

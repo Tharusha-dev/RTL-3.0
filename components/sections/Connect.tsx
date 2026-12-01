@@ -224,7 +224,13 @@ export function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>© 2026 Road to Legacy 3.0</span>
+          <span>
+            © 2026 Road to Legacy 3.0
+            <span className="bin-sig" title="Do you speak binary?">
+              <span aria-hidden="true">01010010 01010100 01001100</span>
+              <i>= RTL</i>
+            </span>
+          </span>
           <span>IEEE Student Branch, University of Sri Jayewardenepura · Photos from RTL 1.0 &amp; 2.0</span>
         </div>
       </div>

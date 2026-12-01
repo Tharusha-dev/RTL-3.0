@@ -6,6 +6,7 @@ import { prefersReducedMotion } from "@/lib/fx";
 // Page-wide motion, each piece once per element as it comes into view:
 //  - [data-reveal] gets .in (headings rise, photos wipe open, columns stagger, the roadmap draws)
 //  - [data-count] counts up from 0 to its number
+//  - [data-decode] inside a revealed element resolves from random bits into its text, left to right
 export default function Motion() {
   useEffect(() => {
     const RM = prefersReducedMotion();
@@ -31,13 +32,31 @@ export default function Motion() {
       requestAnimationFrame(step);
     };
 
+    const decode = (el: HTMLElement) => {
+      const text = el.textContent || "";
+      const t0 = performance.now();
+      const dur = 280 + text.length * 22;
+      const step = (t: number) => {
+        const p = Math.min(1, (t - t0) / dur);
+        const done = Math.floor(p * text.length);
+        let out = text.slice(0, done);
+        for (let i = done; i < text.length; i++) out += text[i] === " " ? " " : Math.random() < 0.5 ? "0" : "1";
+        el.textContent = out;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) => {
           if (!e.isIntersecting) return;
           const el = e.target as HTMLElement;
           if (el.dataset.count !== undefined) count(el);
-          else el.classList.add("in");
+          else {
+            el.classList.add("in");
+            el.querySelectorAll<HTMLElement>("[data-decode]").forEach(decode);
+          }
           io.unobserve(el);
         }),
       { threshold: 0.2, rootMargin: "0px 0px -8% 0px" }

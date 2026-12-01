@@ -1,3 +1,4 @@
+import BinaryField from "@/components/BinaryField";
 import FooterReveal from "@/components/FooterReveal";
 import Loader from "@/components/Loader";
 import Motion from "@/components/Motion";
@@ -13,6 +14,7 @@ export default function Home() {
   return (
     <>
       <StructuredData />
+      <BinaryField />
       <Loader />
       <Motion />
       <Toast />

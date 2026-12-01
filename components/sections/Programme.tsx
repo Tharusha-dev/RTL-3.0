@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { CSSProperties } from "react";
 import { MarkContent } from "../Brand";
 import { PhotoChapters, SessionList } from "../Moments";
@@ -6,7 +7,7 @@ import { ROADMAP, type Stop } from "@/lib/content";
 
 const STATE: Record<Stop["status"], string> = {
   closed: "Closed",
-  next: "Opens soon",
+  next: "Open now",
   upcoming: "Upcoming",
   summit: "The summit",
 };
@@ -35,6 +36,11 @@ export function Roadmap() {
               <h3>{s.title}</h3>
               <p>{s.text}</p>
               <span className="state">{STATE[s.status]}</span>
+              {s.status === "next" && (
+                <Link href="/register" className="road-cta">
+                  Register now <span aria-hidden="true">→</span>
+                </Link>
+              )}
             </li>
           ))}
         </ol>

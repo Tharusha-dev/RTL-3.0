@@ -1,11 +1,12 @@
-"use client";
-
-import { toast } from "@/lib/fx";
+import Link from "next/link";
 
 export default function RegisterButton() {
   return (
-    <a className="bt p" href="#roadmap" onClick={() => toast("Delegate registration opens soon. Dates will be shared on our channels")}>
-      Registration opens soon
-    </a>
+    <Link className="bt p" href="/register">
+      Register now
+      <svg className="arr" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M3 8h10M9 4l4 4-4 4" />
+      </svg>
+    </Link>
   );
 }

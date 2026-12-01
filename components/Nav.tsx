@@ -1,15 +1,24 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Mark } from "./Brand";
 import { MENU_LINKS, NAV_LINKS } from "@/lib/content";
 
 export default function Nav() {
-  const [solid, setSolid] = useState(false);
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const [solid, setSolid] = useState(!isHome);
   const [active, setActive] = useState("");
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
+    if (!isHome) {
+      setSolid(true);
+      setActive("");
+      return;
+    }
     const secs = Array.from(document.querySelectorAll<HTMLElement>("section[data-t]"));
     const up = () => {
       setSolid(window.scrollY > 40);
@@ -22,30 +31,35 @@ export default function Nav() {
     window.addEventListener("scroll", up, { passive: true });
     up();
     return () => window.removeEventListener("scroll", up);
-  }, []);
+  }, [isHome]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
   }, [open]);
 
+  const toHref = (hash: string) => (isHome ? hash : `/${hash}`);
+
   return (
     <>
       <nav id="nav" className={solid ? "solid" : undefined}>
-        <a href="#hero" className="brand" aria-label="Road to Legacy 3.0 home">
+        <Link href={isHome ? "#hero" : "/"} className="brand" aria-label="Road to Legacy 3.0 home">
           <Mark />
           <b>RTL3.0</b>
-        </a>
+        </Link>
         <ul>
           {NAV_LINKS.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className={active === l.href ? "on" : undefined}>
+              <a href={toHref(l.href)} className={isHome && active === l.href ? "on" : undefined}>
                 {l.label}
               </a>
             </li>
           ))}
         </ul>
         <div className="nav-r">
-          <div className="stat">Registration opens soon</div>
+          <Link href="/register" className="stat">
+            <span className="dot" aria-hidden="true" />
+            Register now
+          </Link>
           <button className="mb" id="mb" aria-expanded={open} aria-controls="mn" onClick={() => setOpen(!open)}>
             {open ? "Close" : "Menu"}
           </button>
@@ -53,11 +67,15 @@ export default function Nav() {
       </nav>
       <div id="mn" className={open ? "open" : undefined} onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
         {MENU_LINKS.map((l, i) => (
-          <a key={l.href} href={l.href}>
+          <a key={l.href} href={toHref(l.href)}>
             <span>{String(i + 1).padStart(2, "0")}</span>
             {l.label}
           </a>
         ))}
+        <Link href="/register">
+          <span>{String(MENU_LINKS.length + 1).padStart(2, "0")}</span>
+          Register
+        </Link>
       </div>
     </>
   );

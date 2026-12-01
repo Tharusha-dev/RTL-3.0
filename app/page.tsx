@@ -1,4 +1,3 @@
-import { Sprites } from "@/components/Brand";
 import FooterReveal from "@/components/FooterReveal";
 import Loader from "@/components/Loader";
 import Motion from "@/components/Motion";
@@ -12,7 +11,6 @@ import { Memories, Roadmap, Sessions } from "@/components/sections/Programme";
 export default function Home() {
   return (
     <>
-      <Sprites />
       <Loader />
       <Motion />
       <Toast />

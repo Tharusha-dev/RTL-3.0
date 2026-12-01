@@ -47,7 +47,7 @@ export function Hero() {
               Organizing committee<b>Applications closed</b>
             </div>
             <div>
-              Delegate registration<b>Opens soon</b>
+              Delegate registration<b>Open now</b>
             </div>
             <div>
               In collaboration with<b>AIESEC UoM, ACM UCSC and IEEE SB UoK</b>

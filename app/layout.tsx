@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Sprites } from "@/components/Brand";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -26,7 +27,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Montserrat:wght@600;700;800&display=swap"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <Sprites />
+        {children}
+      </body>
     </html>
   );
 }

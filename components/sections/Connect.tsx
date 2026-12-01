@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SectionHead } from "./Head";
 import { FAQS, PARTNER_GROUPS, SOCIALS, TEAM, WHATSAPP } from "@/lib/content";
 
@@ -164,16 +165,19 @@ export function Footer() {
               <h2>Explore</h2>
               <ul>
                 <li>
-                  <a href="#about">About</a>
+                  <a href="/#about">About</a>
                 </li>
                 <li>
-                  <a href="#roadmap">Roadmap</a>
+                  <Link href="/register">Register</Link>
                 </li>
                 <li>
-                  <a href="#memories">Memories</a>
+                  <a href="/#roadmap">Roadmap</a>
                 </li>
                 <li>
-                  <a href="#sessions">Sessions</a>
+                  <a href="/#memories">Memories</a>
+                </li>
+                <li>
+                  <a href="/#sessions">Sessions</a>
                 </li>
               </ul>
             </div>
@@ -182,13 +186,13 @@ export function Footer() {
               <h2>Community</h2>
               <ul>
                 <li>
-                  <a href="#community">Collaboration</a>
+                  <a href="/#community">Collaboration</a>
                 </li>
                 <li>
-                  <a href="#partners">Partners</a>
+                  <a href="/#partners">Partners</a>
                 </li>
                 <li>
-                  <a href="#faq">FAQ</a>
+                  <a href="/#faq">FAQ</a>
                 </li>
               </ul>
             </div>

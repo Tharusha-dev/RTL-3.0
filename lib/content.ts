@@ -141,13 +141,13 @@ export const SESSIONS: { company: string; title: string; text: string; speakers:
 export const FAQS = [
   { q: "What is Road to Legacy 3.0?", a: "Road to Legacy 3.0 is a career guidance and knowledge-sharing event organised by the IEEE Student Branch of the University of Sri Jayewardenepura." },
   { q: "What will I get out of it?", a: "Through industry-led sessions, interactive activities and networking opportunities, it helps undergraduates explore career paths and prepare for their future in the IT industry." },
-  { q: "Who can attend?", a: "Undergraduates who want to build a career in the IT industry. Delegate registration details will be shared when registration opens." },
+  { q: "Who can attend?", a: "Undergraduates who want to build a career in the IT industry. Delegate registration is open now." },
   {
     q: "Who are the collaboration partners?",
     a: "Road to Legacy 3.0 is organised by the IEEE Student Branch of the University of Sri Jayewardenepura, in collaboration with AIESEC in the University of Moratuwa, the ACM Student Chapter of UCSC, and the IEEE Student Branch of the University of Kelaniya.",
   },
   { q: "What is IT Legacy?", a: "A community of IT students from UOM, USJ and UOC, united to explore technology, innovation and collaboration." },
-  { q: "When does registration open?", a: "Delegate registration is coming soon. Follow IT Legacy and the IEEE Student Branch of USJ on social media so you don't miss it." },
+  { q: "When does registration open?", a: "Delegate registration is open now! Register online to secure your place, and follow IT Legacy and the IEEE Student Branch of USJ for updates." },
 ];
 
 export type Partner = { name: string; logo?: string; badge?: boolean };

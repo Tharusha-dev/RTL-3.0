@@ -7,10 +7,15 @@ import Toast from "@/components/Toast";
 import { BrushWord } from "@/components/sections/Head";
 import { Footer } from "@/components/sections/Connect";
 
+const REGISTER_DESCRIPTION =
+  "Delegate registration for Road to Legacy 3.0, organised by the IEEE Student Branch of the University of Sri Jayewardenepura.";
+
 export const metadata: Metadata = {
-  title: "Register — Road to Legacy 3.0",
-  description:
-    "Delegate registration for Road to Legacy 3.0, organised by the IEEE Student Branch of the University of Sri Jayewardenepura.",
+  title: "Delegate registration",
+  description: REGISTER_DESCRIPTION,
+  alternates: { canonical: "/register" },
+  openGraph: { type: "website", siteName: "Road to Legacy 3.0", locale: "en_LK", title: "Delegate registration | Road to Legacy 3.0", description: REGISTER_DESCRIPTION, url: "/register" },
+  twitter: { title: "Delegate registration | Road to Legacy 3.0", description: REGISTER_DESCRIPTION },
 };
 
 export default function RegisterPage() {

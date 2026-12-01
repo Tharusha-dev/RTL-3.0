@@ -116,10 +116,10 @@ h1.title{font:500 clamp(44px,6.2vw,84px)/1.02 var(--sans);letter-spacing:-.03em;
 .flyer.f-hl{--x:-90%;--y:30px;--s:.6;--r:-6deg;--z:1;--o:0}
 .flyer.f-hr{--x:90%;--y:30px;--s:.6;--r:6deg;--z:1;--o:0}
 .flyer:not(.f-c) .fl-name,.flyer:not(.f-c) .fl-role{opacity:.85}
-.fl-top{display:flex;justify-content:space-between;align-items:center;font:400 11px/16px var(--sans);color:var(--t2)}
+.fl-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;font:400 11px/16px var(--sans);color:var(--t2)}
 .fl-brand{display:flex;align-items:center;gap:6px;color:var(--t1);font-weight:500}
 .fl-brand svg{width:18px;height:auto}
-.fl-chip{align-self:flex-start;margin-top:16px;font:500 12px/1 var(--sans);color:var(--ink);background:var(--coral);border-radius:4px;padding:5px 8px}
+.fl-chip{position:relative;z-index:2;align-self:flex-start;margin-top:16px;font:500 12px/1 var(--sans);color:var(--ink);background:var(--coral);border-radius:4px;padding:5px 8px}
 .fl-name{margin:10px 0 4px;font:500 clamp(24px,2.3vw,32px)/1.02 var(--sans);letter-spacing:-.025em;max-width:9ch;position:relative;z-index:2}
 .fl-role{font:400 13px/18px var(--sans);color:var(--t2);max-width:20ch;position:relative;z-index:2}
 .fl-photo{margin:auto -18px 0;height:58%;position:relative;z-index:1}

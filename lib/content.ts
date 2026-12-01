@@ -195,9 +195,11 @@ export const LOGO_ROW: { src: string; alt: string; raw?: boolean; tall?: boolean
 ];
 
 export const SOCIALS = [
-  { icon: "i-ig", href: "http://instagram.com/itlegacy.team", name: "Instagram", handle: "@itlegacy.team" },
-  { icon: "i-fb", href: "http://facebook.com/ITlegacySL", name: "Facebook", handle: "IT Legacy SL" },
-  { icon: "i-in", href: "http://linkedin.com/company/it-legacy", name: "LinkedIn", handle: "IT Legacy" },
+  // IEEE Student Branch, University of Sri Jayewardenepura (tracking parameters stripped from the shared links)
+  { icon: "i-ig", href: "https://www.instagram.com/usj.ieee/", name: "Instagram", handle: "@usj.ieee" },
+  { icon: "i-fb", href: "https://www.facebook.com/ieee.usjp/", name: "Facebook", handle: "IEEE SB USJ" },
+  { icon: "i-in", href: "https://lk.linkedin.com/company/ieee-student-branch-usj", name: "LinkedIn", handle: "IEEE Student Branch USJ" },
+  { icon: "i-yt", href: "https://www.youtube.com/@ieeestudentbranch-usj", name: "YouTube", handle: "@ieeestudentbranch-usj" },
   { icon: "i-wa", href: WHATSAPP, name: "WhatsApp", handle: "Join the RTL 3.0 delegate group" },
 ];
 

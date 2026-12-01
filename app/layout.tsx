@@ -1,11 +1,31 @@
 import type { Metadata, Viewport } from "next";
 import { Sprites } from "@/components/Brand";
+import { KEYWORDS, ORGANIZER, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
+// Icons come from app/icon.svg, app/favicon.ico and app/apple-icon.png; the share image from app/opengraph-image.tsx.
 export const metadata: Metadata = {
-  title: "Road to Legacy 3.0",
-  description:
-    "Road to Legacy 3.0 by the IEEE Student Branch of the University of Sri Jayewardenepura. Bridging industry leaders and first-year IT undergraduates from USJ, UOC and UOM.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  keywords: KEYWORDS,
+  authors: [{ name: ORGANIZER }],
+  creator: ORGANIZER,
+  publisher: ORGANIZER,
+  category: "education",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: "/",
+    locale: "en_LK",
+  },
+  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  formatDetection: { telephone: false, email: false, address: false },
 };
 
 export const viewport: Viewport = {

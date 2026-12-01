@@ -66,8 +66,8 @@ export function Contact() {
         <SectionHead
           idx="09"
           label="Contact"
-          title="Follow IT Legacy for registration news"
-          brush="IT Legacy"
+          title="Follow IEEE SB USJ for registration news"
+          brush="IEEE SB USJ"
           lead="Session announcements, registration dates and everything RTL 3.0 go out on these channels first."
         />
         <div className="soc">
@@ -125,6 +125,13 @@ function FooterSocialIcon({ icon }: { icon: string }) {
       return (
         <svg className="social-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+        </svg>
+      );
+    case "i-yt":
+      return (
+        <svg className="social-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="2" y="5" width="20" height="14" rx="4" />
+          <path d="M10 9.5v5l4.5-2.5z" />
         </svg>
       );
     case "i-in":

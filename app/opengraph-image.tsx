@@ -1,14 +1,17 @@
 import { ImageResponse } from "next/og";
-import { RAYS_CLIPPED } from "@/lib/mark";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 
 // Share image for links on WhatsApp, LinkedIn, Facebook and X: the RTL mark, the event name and the organisers,
-// in the RTL palette. The rays are pre-clipped because the image renderer has no SVG clipPath.
+// in the RTL palette. The mark is the official logo artwork (public/assets/logo/rtl-mark.png).
 
 export const alt = "Road to Legacy 3.0 — IT career guidance event by the IEEE Student Branch of USJ";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const mark = await readFile(join(process.cwd(), "public/assets/logo/rtl-mark.png"));
+  const markSrc = `data:image/png;base64,${mark.toString("base64")}`;
   return new ImageResponse(
     (
       <div
@@ -23,11 +26,8 @@ export default function OpengraphImage() {
           color: "#f4f6fc",
         }}
       >
-        <svg width="280" height="204" viewBox="3 2 94 68.3">
-          {RAYS_CLIPPED.map((d, i) => (
-            <path key={i} d={d} fill="#fc6444" />
-          ))}
-        </svg>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={markSrc} width={300} height={220} alt="" />
         <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
           <div style={{ fontSize: 26, color: "rgba(244,246,252,.64)" }}>Organised by the IEEE Student Branch of USJ</div>
           <div style={{ display: "flex", whiteSpace: "nowrap", fontSize: 72, letterSpacing: -2, lineHeight: 1, marginTop: 20 }}>

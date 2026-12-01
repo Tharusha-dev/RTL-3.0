@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { MarkContent } from "../Brand";
+import { LogoMark } from "../Brand";
 import { PhotoChapters, SessionList } from "../Moments";
 import { SectionHead } from "./Head";
 import { ROADMAP, type Stop } from "@/lib/content";
@@ -25,9 +25,7 @@ export function Roadmap() {
             <li key={s.title} className={`stop${s.status === "closed" ? " done" : ""}${s.status === "next" ? " next" : ""}`} style={{ "--d": i } as CSSProperties} aria-current={s.status === "next" ? "step" : undefined}>
               <span className="pin" aria-hidden="true">
                 {s.status === "next" ? (
-                  <svg viewBox="0 0 100 70">
-                    <MarkContent noLabel />
-                  </svg>
+                  <LogoMark />
                 ) : (
                   <i />
                 )}

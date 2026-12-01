@@ -13,7 +13,7 @@
   color-scheme:dark
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
 body{margin:0;color:var(--t1);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;
   background:var(--ink) linear-gradient(90deg,var(--ink) 0%,var(--navy) 50%,var(--ink) 100%) fixed}
 main,footer,nav{position:relative;z-index:2}
@@ -30,31 +30,29 @@ img{max-width:100%;display:block}
 .lead{font:400 clamp(17px,1.5vw,19px)/1.55 var(--sans);color:var(--t2);margin:0;max-width:36rem}
 p{margin:0}
 
-/* ---------- logo lockup (flat vector of the brand mark) ---------- */
-.logo{display:inline-flex;flex-direction:column;align-items:center;line-height:1;user-select:none}
-.logo svg{width:var(--lw,84px);height:auto;overflow:visible}
-.logo .tx{display:flex;flex-direction:column;align-items:stretch}
-.logo .wm{font:800 calc(var(--lw,84px)*.215)/1 var(--brand);letter-spacing:-.01em;color:var(--paper);margin-top:-.12em}
-.logo .wm2{margin-top:.04em}
-.logo .wm span{display:inline-block;background:var(--blue);color:var(--paper);font:700 .6em/1 var(--brand);letter-spacing:.35em;padding:.2em .1em .2em .45em;vertical-align:.18em;margin-left:.15em}
-.logo .wm2{align-self:flex-end;margin-top:.04em;margin-right:.1em}
-
 /* ---------- loader: the logo's petals animate in ---------- */
 #ld{position:fixed;inset:0;z-index:100;background:var(--ink) linear-gradient(90deg,var(--ink),var(--navy) 50%,var(--ink));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;transition:opacity .5s var(--ease),visibility .5s;animation:ldfb 0s 6s forwards}
 #ld.gone{opacity:0;visibility:hidden}
 @keyframes ldfb{to{opacity:0;visibility:hidden}}
-#ld .logo{--lw:128px}
-#ld .logo svg .ray{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:ray .5s var(--ease) forwards}
-@keyframes ray{from{opacity:0;transform:scale(.6) translateY(12%)}to{opacity:1;transform:none}}
+@property --sweep{syntax:"<angle>";inherits:false;initial-value:0deg}
+/* the exact logo: rays revealed above the base in 16 steps, then the wordmark + tagline below fade in */
+@property --wa{syntax:"<number>";inherits:false;initial-value:0}
+.ld-logo{display:block;width:min(260px,62vw);height:auto;
+  -webkit-mask:conic-gradient(from 270deg at 51.8% 58.7%,#000 var(--sweep),transparent 0),linear-gradient(to bottom,transparent 58.5%,rgb(0 0 0 / var(--wa)) 58.5%);
+  mask:conic-gradient(from 270deg at 51.8% 58.7%,#000 var(--sweep),transparent 0),linear-gradient(to bottom,transparent 58.5%,rgb(0 0 0 / var(--wa)) 58.5%);
+  -webkit-mask-composite:source-over;mask-composite:add;
+  animation:sweep 1s steps(16,end) .1s forwards,wordin .5s var(--ease) .95s forwards}
+@keyframes sweep{to{--sweep:180deg}}
+@keyframes wordin{to{--wa:1}}
 #ld .bar{width:min(240px,60vw);height:2px;background:var(--line-2);border-radius:2px;overflow:hidden}
 #ld .bar i{display:block;height:100%;width:0;background:var(--coral);transition:width .12s linear}
 
 /* ---------- nav ---------- */
-nav{position:fixed;top:0;left:0;right:0;z-index:70;height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 var(--pad);border-bottom:1px solid transparent;transition:background-color .2s var(--ease),border-color .2s var(--ease)}
+nav{position:fixed;top:0;left:0;right:0;z-index:70;height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 var(--pad);border-bottom:1px solid transparent;transition:background-color .2s var(--ease),border-color .2s var(--ease)}
 nav.solid{background:rgba(19,12,38,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom-color:var(--line)}
 .brand{display:flex;align-items:center;gap:12px}
-.brand svg{width:28px;height:auto}
-.brand b{font:600 16px/1 var(--brand);letter-spacing:0}
+.nav-logo{display:block;height:60px;width:auto}
+@media(max-width:560px){.nav-logo{height:52px}}
 nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
 nav ul a{position:relative;display:block;font:400 14px/20px var(--sans);color:var(--t2);padding:8px 12px;transition:color .15s var(--ease)}
 nav ul a::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .2s var(--ease)}
@@ -118,7 +116,7 @@ h1.title{font:500 clamp(44px,6.2vw,84px)/1.02 var(--sans);letter-spacing:-.03em;
 .flyer:not(.f-c) .fl-name,.flyer:not(.f-c) .fl-role{opacity:.85}
 .fl-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;font:400 11px/16px var(--sans);color:var(--t2)}
 .fl-brand{display:flex;align-items:center;gap:6px;color:var(--t1);font-weight:500}
-.fl-brand svg{width:18px;height:auto}
+.fl-brand img{width:20px;height:auto}
 .fl-chip{position:relative;z-index:2;align-self:flex-start;margin-top:16px;font:500 12px/1 var(--sans);color:var(--ink);background:var(--coral);border-radius:4px;padding:5px 8px}
 .fl-name{margin:10px 0 4px;font:500 clamp(24px,2.3vw,32px)/1.02 var(--sans);letter-spacing:-.025em;max-width:9ch;position:relative;z-index:2}
 .fl-role{font:400 13px/18px var(--sans);color:var(--t2);max-width:20ch;position:relative;z-index:2}
@@ -227,7 +225,7 @@ section.s{position:relative;padding:clamp(80px,10vw,128px) var(--pad) 0}
 .stop .pin{position:absolute;left:0;top:0;width:24px;height:24px;display:grid;place-items:center}
 .stop .pin i{width:10px;height:10px;border-radius:50%;border:1px solid rgba(244,246,252,.32);background:var(--ink)}
 .stop.done .pin i{background:var(--coral);border-color:var(--coral)}
-.stop.next .pin svg{width:24px;height:auto}
+.stop.next .pin img{width:26px;height:auto}
 .stop .n{font:400 13px/20px var(--mono);color:var(--t3)}
 .stop h3{font:500 19px/1.3 var(--sans);letter-spacing:-.01em;margin:8px 0}
 .stop p{color:var(--t2);font-size:15px;line-height:22px}
@@ -462,8 +460,8 @@ body[data-footer-highlight] .footer-reveal span{animation:footer-hi .62s ease-in
 .motion .road[data-reveal].in::after{width:var(--prog,25%)}
 .motion .road[data-reveal] .stop{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(.2s + var(--d,0) * 140ms)}
 .motion .road[data-reveal].in .stop{opacity:1;transform:none}
-.motion .road[data-reveal] .stop.next .pin svg{transform:scale(0);transition:transform .6s .9s var(--ease)}
-.motion .road[data-reveal].in .stop.next .pin svg{transform:none}
+.motion .road[data-reveal] .stop.next .pin img{transform:scale(0);transition:transform .6s .9s var(--ease)}
+.motion .road[data-reveal].in .stop.next .pin img{transform:none}
 @media(max-width:900px){.motion .road[data-reveal]::after{width:1px;height:0;transition:height 1.4s .3s var(--ease)}.motion .road[data-reveal].in::after{width:1px;height:var(--prog,25%)}}
 
 /* ---------- brush underline on a heading word ---------- */
@@ -475,4 +473,4 @@ body[data-footer-highlight] .footer-reveal span{animation:footer-hi .62s ease-in
 .motion .bw-s path{stroke-dashoffset:1;transition:stroke-dashoffset .9s .35s var(--ease)}
 .motion .in .bw-s path{stroke-dashoffset:0}
 
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise,.wm-mask>span{opacity:1;transform:none}.fl-art{clip-path:none}#ld{display:none}.chapters{height:auto}.chapters-pin{position:static;height:auto}.footer-reveal{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ld-logo{-webkit-mask:none;mask:none}.rise,.wm-mask>span{opacity:1;transform:none}.fl-art{clip-path:none}#ld{display:none}.chapters{height:auto}.chapters-pin{position:static;height:auto}.footer-reveal{display:none}}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { MarkContent } from "./Brand";
+import { LogoMark } from "./Brand";
 import { FLYERS } from "@/lib/content";
 import { prefersReducedMotion } from "@/lib/fx";
 
@@ -128,9 +128,7 @@ export default function HeroFlyers() {
               </div>
               <header className="fl-top">
                 <span className="fl-brand">
-                  <svg viewBox="0 0 100 70" aria-hidden="true">
-                    <MarkContent noLabel />
-                  </svg>
+                  <LogoMark />
                   Road to Legacy
                 </span>
                 <span>RTL 2.0</span>

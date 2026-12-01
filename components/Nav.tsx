@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Mark } from "./Brand";
+import { Logo } from "./Brand";
 import { MENU_LINKS, NAV_LINKS } from "@/lib/content";
 
 export default function Nav() {
@@ -43,8 +43,7 @@ export default function Nav() {
     <>
       <nav id="nav" className={solid ? "solid" : undefined}>
         <Link href={isHome ? "#hero" : "/"} className="brand" aria-label="Road to Legacy 3.0 home">
-          <Mark />
-          <b>RTL3.0</b>
+          <Logo className="nav-logo" />
         </Link>
         <ul>
           {NAV_LINKS.map((l) => (

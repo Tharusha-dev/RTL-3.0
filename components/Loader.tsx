@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MarkContent, Wordmark } from "./Brand";
+import { LOGO } from "./Brand";
 import { prefersReducedMotion } from "@/lib/fx";
 
-// Intro: the logo's petals animate in one by one while the bar fills, then the loader lifts
+// Intro: the exact official logo. Its rays sweep in one by one (a 16-step mask around the base, one step per ray)
+// while the bar fills, then the wordmark and tagline fade in, then the loader lifts
 // and marks the page ready so the hero copy can rise in.
 export default function Loader() {
   const [pct, setPct] = useState(0);
@@ -32,12 +33,8 @@ export default function Loader() {
 
   return (
     <div id="ld" className={gone ? "gone" : undefined} aria-hidden="true">
-      <div className="logo">
-        <svg viewBox="0 0 100 80">
-          <MarkContent animate />
-        </svg>
-        <Wordmark />
-      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="ld-logo" src={LOGO.exact.src} width={LOGO.exact.width} height={LOGO.exact.height} alt="" />
       <div className="bar">
         <i style={{ width: `${pct}%` }} />
       </div>

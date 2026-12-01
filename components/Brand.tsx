@@ -1,23 +1,25 @@
-import type { ReactNode } from "react";
-import { RAYS } from "@/lib/mark";
+// Official RTL 3.0 logo artwork (from the design team's file), cropped into three pieces in /assets/logo:
+//   rtl-mark      — the ray triangle with "3.0"   (560×411)
+//   rtl-wordmark  — ROAD TO LEGACY               (682×217)
+//   rtl-logo       — the exact full logo with the "Do you speak binary?" tagline (685×714); used for the loader and nav
+//   rtl-logo-notag — mark + wordmark, no tagline (682×651)
+export const LOGO = {
+  exact: { src: "/assets/logo/rtl-logo.webp", width: 685, height: 714 },
+  mark: { src: "/assets/logo/rtl-mark.webp", width: 560, height: 411 },
+  wordmark: { src: "/assets/logo/rtl-wordmark.webp", width: 682, height: 217 },
+  full: { src: "/assets/logo/rtl-logo-notag.webp", width: 682, height: 651 },
+};
 
-export { RAYS };
+/** The official ray-triangle mark as an image. Decorative by default; pass `alt` where it stands alone. */
+export function LogoMark({ className, alt = "" }: { className?: string; alt?: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img className={className} src={LOGO.mark.src} width={LOGO.mark.width} height={LOGO.mark.height} alt={alt} decoding="async" />;
+}
 
-export function MarkContent({ animate = false, noLabel = false }: { animate?: boolean; noLabel?: boolean }) {
-  return (
-    <>
-      <g clipPath="url(#tri)">
-        {RAYS.map((d, i) => (
-          <path key={i} className={animate ? "ray" : undefined} style={animate ? { animationDelay: `${i * 45}ms` } : undefined} fill="url(#rayg)" d={d} />
-        ))}
-      </g>
-      {!noLabel && (
-        <text x="50" y="68" textAnchor="middle" fontFamily="Montserrat,sans-serif" fontWeight="800" fontSize="12.5" fill="#f4f6fc">
-          3.0
-        </text>
-      )}
-    </>
-  );
+/** The exact official logo, tagline included. Decorative by default (pass `alt` where it stands alone). */
+export function Logo({ className, alt = "" }: { className?: string; alt?: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img className={className} src={LOGO.exact.src} width={LOGO.exact.width} height={LOGO.exact.height} alt={alt} decoding="async" />;
 }
 
 const ICON_PATHS: Record<string, string> = {
@@ -28,18 +30,11 @@ const ICON_PATHS: Record<string, string> = {
   "i-wa": "M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1112 21.8zM20.5 3.5A11.8 11.8 0 001.7 17.7L0 24l6.4-1.7A11.8 11.8 0 0024 12c0-3.2-1.2-6.2-3.5-8.5z",
 };
 
-// Shared SVG defs: ray gradient, triangle clip, the logo mark and social icons.
+// Shared SVG defs: brush and outline filters, the dither mask and social icons.
 export function Sprites() {
   return (
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
       <defs>
-        <linearGradient id="rayg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fc6444" />
-          <stop offset="1" stopColor="#fc6444" />
-        </linearGradient>
-        <clipPath id="tri">
-          <path d="M50 2 L97 70.3 L3 70.3 Z" />
-        </clipPath>
         {/* Shared brush look for strokes outside the hero: a fixed-seed rough edge and a dot dither, matching the flyer cards. */}
         <filter id="brush-s" x="-10%" y="-40%" width="120%" height="180%">
           <feTurbulence type="fractalNoise" baseFrequency="0.04 0.12" numOctaves="2" seed="3" result="n" />
@@ -58,9 +53,6 @@ export function Sprites() {
           <feMorphology in="SourceAlpha" operator="erode" radius="1.8" result="inner" />
           <feComposite in="SourceGraphic" in2="inner" operator="out" />
         </filter>
-        <symbol id="mark" viewBox="0 0 100 80">
-          <MarkContent />
-        </symbol>
         {Object.entries(ICON_PATHS).map(([id, d]) => (
           <symbol key={id} id={id} viewBox="0 0 24 24">
             <path d={d} />
@@ -68,33 +60,5 @@ export function Sprites() {
         ))}
       </defs>
     </svg>
-  );
-}
-
-export function Mark() {
-  return (
-    <svg viewBox="0 0 100 80">
-      <use href="#mark" />
-    </svg>
-  );
-}
-
-export function Wordmark() {
-  return (
-    <div className="tx">
-      <div className="wm">
-        ROAD<span>TO</span>
-      </div>
-      <div className="wm wm2">LEGACY</div>
-    </div>
-  );
-}
-
-export function Logo({ mark }: { mark?: ReactNode }) {
-  return (
-    <div className="logo">
-      {mark ?? <Mark />}
-      <Wordmark />
-    </div>
   );
 }

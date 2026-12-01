@@ -206,14 +206,14 @@ section.s{position:relative;padding:clamp(80px,10vw,128px) var(--pad) 0}
 .campus .col:nth-child(3){--campus-accent:var(--paper)}
 .campus .col:nth-child(4){--campus-accent:var(--blue)}
 .campus-code{display:inline-block;align-self:flex-start;font:800 clamp(56px,6.4vw,96px)/.88 var(--brand);letter-spacing:-.03em;text-transform:uppercase;padding:4px 0 8px;
-  color:transparent;-webkit-text-stroke:clamp(1.6px,.15vw,2.2px) var(--campus-accent);
-  transition:color .28s var(--ease),transform .28s var(--ease)}
+  color:var(--campus-accent);filter:url(#outline-text);
+  transition:transform .28s var(--ease)}
 .campus p.cm{color:var(--t1);font:500 16px/1.35 var(--sans);margin-top:4px;transition:color .25s var(--ease),transform .28s var(--ease)}
 .campus h3.univ{margin:0;color:var(--t3);font:400 12.5px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;transition:color .25s var(--ease)}
 .campus p.role{color:var(--coral);font-size:13px;line-height:20px;margin-top:auto;padding-top:10px}
 @media(hover:hover) and (pointer:fine){
   .campus .col:hover::before{transform:scaleX(1)}
-  .campus .col:hover .campus-code{color:var(--campus-accent);transform:translateY(-4px)}
+  .campus .col:hover .campus-code{filter:none;transform:translateY(-4px)}
   .campus .col:hover p.cm{transform:translateY(-2px)}
   .campus .col:hover .univ{color:var(--t2)}}
 @media(max-width:960px){.campus{grid-template-columns:repeat(2,minmax(0,1fr))}}

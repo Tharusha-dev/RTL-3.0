@@ -52,6 +52,12 @@ export function Sprites() {
         <mask id="dither-g" maskUnits="userSpaceOnUse" x="-4000" y="-4000" width="12000" height="40000">
           <rect x="-4000" y="-4000" width="12000" height="40000" fill="url(#dots-g)" />
         </mask>
+        {/* Outline for display text: keep only a ring around the filled glyphs. Unlike -webkit-text-stroke this traces the
+            merged letter shape, so overlapping contours inside variable-font glyphs (M, K…) don't show. */}
+        <filter id="outline-text" x="-4%" y="-4%" width="108%" height="108%">
+          <feMorphology in="SourceAlpha" operator="erode" radius="1.8" result="inner" />
+          <feComposite in="SourceGraphic" in2="inner" operator="out" />
+        </filter>
         <symbol id="mark" viewBox="0 0 100 80">
           <MarkContent />
         </symbol>

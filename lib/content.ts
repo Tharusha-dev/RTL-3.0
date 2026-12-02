@@ -203,8 +203,16 @@ export const SOCIALS = [
   { icon: "i-wa", href: WHATSAPP, name: "WhatsApp", handle: "Join the RTL 3.0 delegate group" },
 ];
 
-export type Organizer = { name: string; role: string; photo?: string; email?: string; linkedin?: string };
+export type ContactPerson = { name: string; campus: string; university: string; phone: string; email: string; linkedin: string };
 
-// RTL 3.0 organizers: add entries here to show contact cards in the Contact section.
-// e.g. { name: "", role: "Co-chief organizer", photo: "/assets/team/name.jpg", email: "", linkedin: "" }
-export const TEAM: Organizer[] = [];
+// RTL 3.0 contact persons, one or more per university. `phone` is the local number; tel: links add +94.
+export const CONTACTS: ContactPerson[] = [
+  { name: "Dinara Wickrama", campus: "UCSC", university: "University of Colombo School of Computing", phone: "071 438 6802", email: "thiyuminidinara@gmail.com", linkedin: "https://www.linkedin.com/in/dinara-wickrama-a60780267" },
+  { name: "Dahamci Wijesiriwardana", campus: "USJ", university: "University of Sri Jayewardenepura", phone: "076 720 0651", email: "wijesiriwardandahamci@gmail.com", linkedin: "https://www.linkedin.com/in/dahamci-wijesiriwardana-9830732b3" },
+  { name: "Raihan Muieen", campus: "USJ", university: "University of Sri Jayewardenepura", phone: "076 684 3717", email: "raihanmuieen994@gmail.com", linkedin: "https://www.linkedin.com/in/raihan-muieen" },
+  { name: "Sandeepa Herath", campus: "UoM", university: "University of Moratuwa", phone: "070 590 5313", email: "sadeepanherath@gmail.com", linkedin: "https://www.linkedin.com/in/sadeepanherath" },
+  { name: "S.D.R.D. Samarakoon", campus: "UoK", university: "University of Kelaniya", phone: "075 601 9029", email: "dimuth13972@gmail.com", linkedin: "https://www.linkedin.com/in/dimuth-samarakoon-30006838b" },
+];
+
+/** tel: href for a local Sri Lankan number, e.g. "071 438 6802" -> "tel:+94714386802". */
+export const telHref = (phone: string) => `tel:+94${phone.replace(/\D/g, "").replace(/^0/, "")}`;

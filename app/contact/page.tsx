@@ -49,13 +49,13 @@ export default function ContactPage() {
               <ContactPeople />
 
               <div className="cp-sub">
-                <div>
-                  <h3>Delegate registration</h3>
-                  <p>Registration is coming soon. Follow our official channels for updates.</p>
-                </div>
-                <button type="button" className="bt p soon" disabled>
-                  Registration coming soon
-                </button>
+                <h3>Haven&apos;t registered yet?</h3>
+                <Link className="bt p" href="/register">
+                  Register now
+                  <svg className="arr" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M3 8h10M9 4l4 4-4 4" />
+                  </svg>
+                </Link>
               </div>
             </div>
           </section>

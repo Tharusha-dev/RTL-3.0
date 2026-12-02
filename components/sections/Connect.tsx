@@ -163,6 +163,9 @@ export function Footer({ base = "/" }: { base?: string }) {
                   <a href={`${base}#about`}>About</a>
                 </li>
                 <li>
+                  <Link href="/register">Register</Link>
+                </li>
+                <li>
                   <a href={`${base}#roadmap`}>Roadmap</a>
                 </li>
                 <li>

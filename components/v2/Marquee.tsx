@@ -6,7 +6,7 @@ import { LogoMark } from "../Brand";
 // A band of the event's lines that drifts steadily at a calm pace, with a subtle damped boost during scroll.
 // A thin line of the same words in binary runs underneath in the opposite direction.
 
-const WORDS = ["Road to Legacy 3.0", "Do you speak binary?", "Registration coming soon", "Four campuses, one community"];
+const WORDS = ["Road to Legacy 3.0", "Do you speak binary?", "Delegate registration open", "Four campuses, one community"];
 const bin = (s: string) =>
   Array.from(s.replace(/[^A-Za-z0-9]/g, "").toUpperCase())
     .slice(0, 8)

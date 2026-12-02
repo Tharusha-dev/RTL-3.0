@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Counter, EASE, Rise, Scramble, SplitWords } from "./motion/core";
 import { RAYS } from "./rays";
@@ -167,9 +168,12 @@ export function SessionsRail() {
             <span className="sc-n">100</span>
             <h3>RTL 3.0 lineup</h3>
             <p>Announced soon on our official channels.</p>
-            <button type="button" className="bt p soon" disabled>
-              Registration coming soon
-            </button>
+            <Link href="/register" className="bt p">
+              Register now
+              <svg className="arr" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" />
+              </svg>
+            </Link>
           </article>
         </motion.div>
         {wide && (
@@ -268,15 +272,20 @@ export function RegisterBand() {
       </motion.svg>
       <p className="band-k">
         <span className="live-dot" aria-hidden="true" />
-        Delegate registration coming soon
+        Delegate registration is open
       </p>
       <h2 className="band-t">
         <SplitWords text="Your road starts here" accent={["here"]} stagger={0.08} />
       </h2>
       <div className="cta">
-        <button type="button" className="bt p soon" disabled>
-          Registration coming soon
-        </button>
+        <Magnetic>
+          <Link className="bt p" href="/register">
+            Register now
+            <svg className="arr" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" />
+            </svg>
+          </Link>
+        </Magnetic>
         <Magnetic>
           <a className="bt g" href={WHATSAPP} target="_blank" rel="noopener">
             Join the delegate group

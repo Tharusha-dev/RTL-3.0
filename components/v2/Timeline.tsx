@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { LogoMark } from "../Brand";
 import { EASE } from "./motion/core";
@@ -11,7 +12,7 @@ import { ROADMAP } from "@/lib/content";
 // leaving a coral trail. Each phase it passes unfolds beside the road; it parks at the current phase ("You are here"),
 // and the dashed road beyond leads to the summit, where the sunburst rises once you've seen how far there is to go.
 
-const STATE = { closed: "Closed", next: "Coming soon", upcoming: "Upcoming", summit: "The summit" } as const;
+const STATE = { closed: "Closed", next: "Open now", upcoming: "Upcoming", summit: "The summit" } as const;
 
 type Layout = { w: number; h: number; d: string; stops: number[] };
 const WIDE: Layout = {
@@ -135,6 +136,11 @@ export default function Timeline() {
                   <h3>{s.title}</h3>
                   <p className="stop2-t">{s.text}</p>
                   <span className="stop2-s">{STATE[s.status]}</span>
+                  {s.status === "next" && (
+                    <Link href="/register" className="road-cta">
+                      Register now <span aria-hidden="true">→</span>
+                    </Link>
+                  )}
                 </motion.div>
               </div>
             );

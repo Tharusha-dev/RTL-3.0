@@ -4,7 +4,7 @@ import { motion, useAnimationFrame, useMotionValue, useReducedMotion, wrap } fro
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { LOGO_ROW } from "@/lib/content";
 
-const CRUISE_SPEED = -34; // px/sec leftward drift
+const CRUISE_SPEED = -60; // px/sec leftward drift
 
 function LogoItems({ duplicate = false }: { duplicate?: boolean }) {
   return LOGO_ROW.map((l) => (
@@ -26,12 +26,14 @@ function LogoItems({ duplicate = false }: { duplicate?: boolean }) {
  */
 export default function LogoStrip() {
   const reduce = useReducedMotion();
+  const stripRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
   const halfRef = useRef(0);
   const x = useMotionValue(0);
 
   const hoveredRef = useRef(false);
   const focusedRef = useRef(false);
+  const pointerInteractingRef = useRef(false);
   const draggingRef = useRef(false);
   const [dragging, setDragging] = useState(false);
 
@@ -66,7 +68,7 @@ export default function LogoStrip() {
     const targetDrift = paused ? 0 : CRUISE_SPEED;
 
     // Ease smoothly to a stop when hovering/waiting, and ramp back up gently on leave.
-    const rate = targetDrift === 0 ? 4.5 : 3.2;
+    const rate = targetDrift === 0 ? 4.8 : 4.2;
     driftVelRef.current += (targetDrift - driftVelRef.current) * (1 - Math.exp(-step * rate));
     if (targetDrift === 0 && Math.abs(driftVelRef.current) < 0.25) {
       driftVelRef.current = 0;
@@ -89,7 +91,9 @@ export default function LogoStrip() {
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
     e.currentTarget.setPointerCapture(e.pointerId);
+    pointerInteractingRef.current = true;
     draggingRef.current = true;
+    focusedRef.current = false;
     setDragging(true);
     lastXRef.current = e.clientX;
     lastTimeRef.current = performance.now();
@@ -115,12 +119,28 @@ export default function LogoStrip() {
   const endDrag = (e: PointerEvent<HTMLDivElement>) => {
     if (!draggingRef.current) return;
     draggingRef.current = false;
+    focusedRef.current = false;
     setDragging(false);
     if (e.currentTarget.hasPointerCapture(e.pointerId)) {
       e.currentTarget.releasePointerCapture(e.pointerId);
     }
+    if (e.pointerType === "touch") {
+      hoveredRef.current = false;
+    } else {
+      const rect = stripRef.current?.getBoundingClientRect();
+      hoveredRef.current = Boolean(
+        rect &&
+        e.clientX >= rect.left &&
+        e.clientX <= rect.right &&
+        e.clientY >= rect.top &&
+        e.clientY <= rect.bottom
+      );
+    }
     const idleMs = performance.now() - lastTimeRef.current;
     inertiaRef.current = idleMs > 80 ? 0 : Math.max(-1200, Math.min(1200, dragVelRef.current));
+    requestAnimationFrame(() => {
+      pointerInteractingRef.current = false;
+    });
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -137,12 +157,13 @@ export default function LogoStrip() {
 
   return (
     <div
+      ref={stripRef}
       className="lstrip"
       onPointerEnter={(e) => {
         if (e.pointerType !== "touch") hoveredRef.current = true;
       }}
       onPointerLeave={(e) => {
-        if (e.pointerType !== "touch") hoveredRef.current = false;
+        if (e.pointerType !== "touch" && !draggingRef.current) hoveredRef.current = false;
       }}
     >
       <p className="lstrip-k">Organized with</p>
@@ -156,8 +177,10 @@ export default function LogoStrip() {
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
         onKeyDown={onKeyDown}
-        onFocus={() => {
-          focusedRef.current = true;
+        onFocus={(e) => {
+          if (!pointerInteractingRef.current && e.currentTarget.matches(":focus-visible")) {
+            focusedRef.current = true;
+          }
         }}
         onBlur={() => {
           focusedRef.current = false;

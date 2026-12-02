@@ -59,10 +59,10 @@ export default function Marquee() {
   );
   return (
     <div className="mq" aria-hidden="true">
-      <Band base={-1.05} className="mq-band a">
+      <Band base={-1.5} className="mq-band a">
         {words}
       </Band>
-      <Band base={0.65} className="mq-band b">
+      <Band base={0.95} className="mq-band b">
         {bits}
       </Band>
     </div>

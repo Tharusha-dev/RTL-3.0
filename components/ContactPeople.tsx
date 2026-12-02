@@ -6,9 +6,12 @@ export default function ContactPeople() {
     <ul className="cp">
       {CONTACTS.map((p) => (
         <li key={p.email} className="cp-card">
-          <span className="cp-campus" aria-hidden="true">
-            {p.campus}
-          </span>
+          <div className="cp-top">
+            <span className="cp-campus" aria-hidden="true">
+              {p.campus}
+            </span>
+            <span className={`cp-role${p.role === "Chair" ? " chair" : ""}`}>{p.role}</span>
+          </div>
           <h3 className="cp-name">{p.name}</h3>
           <p className="cp-uni">{p.university}</p>
           <div className="cp-links">

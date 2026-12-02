@@ -1,7 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
+import { REGISTRATION_OPEN } from "@/lib/content";
 import { sanitizeRegistration, validateRegistration } from "@/lib/validation";
 
 export async function POST(req: NextRequest) {
+  if (!REGISTRATION_OPEN) {
+    return NextResponse.json(
+      { ok: false, error: "Delegate registration is coming soon." },
+      { status: 503 }
+    );
+  }
   let body: Record<string, unknown>;
   try {
     const parsed = await req.json();

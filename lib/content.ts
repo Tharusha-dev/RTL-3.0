@@ -1,3 +1,6 @@
+// Whether delegate registration is currently open
+export const REGISTRATION_OPEN = false;
+
 // RTL 3.0 delegate WhatsApp group
 export const WHATSAPP = "https://chat.whatsapp.com/FUEnBoeTh5z7urAB4RrgyN?s=cl&p=a&iam=2";
 
@@ -141,13 +144,13 @@ export const SESSIONS: { company: string; title: string; text: string; speakers:
 export const FAQS = [
   { q: "What is Road to Legacy 3.0?", a: "Road to Legacy 3.0 is a career guidance and knowledge-sharing event organised by the IEEE Student Branch of the University of Sri Jayewardenepura." },
   { q: "What will I get out of it?", a: "Through industry-led sessions, interactive activities and networking opportunities, it helps undergraduates explore career paths and prepare for their future in the IT industry." },
-  { q: "Who can attend?", a: "Undergraduates who want to build a career in the IT industry. Delegate registration is open now." },
+  { q: "Who can attend?", a: "Undergraduates who want to build a career in the IT industry. Delegate registration is coming soon." },
   {
     q: "Who are the collaboration partners?",
     a: "Road to Legacy 3.0 is organised by the IEEE Student Branch of the University of Sri Jayewardenepura, in collaboration with AIESEC in the University of Moratuwa, the ACM Student Chapter of UCSC, and the IEEE Student Branch of the University of Kelaniya.",
   },
   { q: "What is IT Legacy?", a: "A community of IT students from UOM, USJ and UOC, united to explore technology, innovation and collaboration." },
-  { q: "When does registration open?", a: "Delegate registration is open now! Register online to secure your place, and follow IT Legacy and the IEEE Student Branch of USJ for updates." },
+  { q: "When does registration open?", a: "Delegate registration is coming soon. Follow IT Legacy and the IEEE Student Branch of USJ for updates and registration dates." },
 ];
 
 export type Partner = { name: string; logo?: string; badge?: boolean };
@@ -203,15 +206,23 @@ export const SOCIALS = [
   { icon: "i-wa", href: WHATSAPP, name: "WhatsApp", handle: "Join the RTL 3.0 delegate group" },
 ];
 
-export type ContactPerson = { name: string; campus: string; university: string; phone: string; email: string; linkedin: string };
+export type ContactPerson = {
+  name: string;
+  role: "Chair" | "Co-Chair";
+  campus: string;
+  university: string;
+  phone: string;
+  email: string;
+  linkedin: string;
+};
 
-// RTL 3.0 contact persons, one or more per university. `phone` is the local number; tel: links add +94.
+// RTL 3.0 contact persons, ordered Chair first followed by Co-Chairs. `phone` is the local number; tel: links add +94.
 export const CONTACTS: ContactPerson[] = [
-  { name: "Dinara Wickrama", campus: "UCSC", university: "University of Colombo School of Computing", phone: "071 438 6802", email: "thiyuminidinara@gmail.com", linkedin: "https://www.linkedin.com/in/dinara-wickrama-a60780267" },
-  { name: "Dahamci Wijesiriwardana", campus: "USJ", university: "University of Sri Jayewardenepura", phone: "076 720 0651", email: "wijesiriwardandahamci@gmail.com", linkedin: "https://www.linkedin.com/in/dahamci-wijesiriwardana-9830732b3" },
-  { name: "Raihan Muieen", campus: "USJ", university: "University of Sri Jayewardenepura", phone: "076 684 3717", email: "raihanmuieen994@gmail.com", linkedin: "https://www.linkedin.com/in/raihan-muieen" },
-  { name: "Sadeepa Herath", campus: "UoM", university: "University of Moratuwa", phone: "070 590 5313", email: "sadeepanherath@gmail.com", linkedin: "https://www.linkedin.com/in/sadeepanherath" },
-  { name: "Dimuth Samarakoon", campus: "UoK", university: "University of Kelaniya", phone: "075 601 9029", email: "dimuth13972@gmail.com", linkedin: "https://www.linkedin.com/in/dimuth-samarakoon-30006838b" },
+  { name: "Dahamci Wijesiriwardana", role: "Chair", campus: "USJ", university: "University of Sri Jayewardenepura", phone: "076 720 0651", email: "wijesiriwardandahamci@gmail.com", linkedin: "https://www.linkedin.com/in/dahamci-wijesiriwardana-9830732b3" },
+  { name: "Raihan Muieen", role: "Co-Chair", campus: "USJ", university: "University of Sri Jayewardenepura", phone: "076 684 3717", email: "raihanmuieen994@gmail.com", linkedin: "https://www.linkedin.com/in/raihan-muieen" },
+  { name: "Sadeepa Herath", role: "Co-Chair", campus: "UoM", university: "University of Moratuwa", phone: "070 590 5313", email: "sadeepanherath@gmail.com", linkedin: "https://www.linkedin.com/in/sadeepanherath" },
+  { name: "Dinara Wickrama", role: "Co-Chair", campus: "UCSC", university: "University of Colombo School of Computing", phone: "071 438 6802", email: "thiyuminidinara@gmail.com", linkedin: "https://www.linkedin.com/in/dinara-wickrama-a60780267" },
+  { name: "Dimuth Samarakoon", role: "Co-Chair", campus: "UoK", university: "University of Kelaniya", phone: "075 601 9029", email: "dimuth13972@gmail.com", linkedin: "https://www.linkedin.com/in/dimuth-samarakoon-30006838b" },
 ];
 
 /** tel: href for a local Sri Lankan number, e.g. "071 438 6802" -> "tel:+94714386802". */

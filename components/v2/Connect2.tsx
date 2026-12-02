@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
 import ContactPeople from "@/components/ContactPeople";
-import { LOGO_ROW, PARTNER_GROUPS, SOCIALS } from "@/lib/content";
+import { PARTNER_GROUPS, SOCIALS } from "@/lib/content";
 import { Head } from "./Blocks";
+import LogoStrip from "./LogoStrip";
 import { Rise } from "./motion/core";
 
 // Partner logos are shown white on the dark tiles; these sources already have white versions.
@@ -15,31 +16,7 @@ const WHITE: Record<string, string> = {
 // Logos with an opaque background can't be whitened; they sit on a light chip instead.
 const SOLID = new Set(["/assets/partners/yp-foundation.png"]);
 
-/** The partner strip under the hero: every logo in white, drifting slowly past, fading in and out at the edges. */
-export function LogoStrip() {
-  const row = LOGO_ROW.map((l) => (
-    <li key={l.src}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={l.src} alt={l.alt} className={[l.raw && "raw", l.tall && "tall"].filter(Boolean).join(" ") || undefined} />
-    </li>
-  ));
-  return (
-    <div className="lstrip">
-      <p className="lstrip-k">Organized with</p>
-      <div className="lstrip-view">
-        <ul className="lstrip-track">
-          {row}
-          {LOGO_ROW.map((l) => (
-            <li key={`${l.src}-2`} aria-hidden="true">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={l.src} alt="" className={[l.raw && "raw", l.tall && "tall"].filter(Boolean).join(" ") || undefined} />
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  );
-}
+export { LogoStrip };
 
 export function PartnersV2() {
   return (

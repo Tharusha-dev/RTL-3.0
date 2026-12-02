@@ -95,13 +95,15 @@ nav ul a.on{color:var(--t1)}
 .bt{display:inline-flex;align-items:center;gap:8px;height:48px;font:500 15px/1 var(--sans);padding:0 20px;border-radius:10px;cursor:pointer;border:1px solid transparent;transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease),transform .15s var(--ease)}
 .bt.p{background:var(--coral);color:var(--ink)}
 .bt.g{background:transparent;border-color:var(--line-2);color:var(--t1)}
+.bt.soon,.bt:disabled{cursor:not-allowed;opacity:.78;transform:none!important}
+.bt.p.soon,.bt.p:disabled{background:rgba(252,100,68,.16);border-color:rgba(252,100,68,.38);color:var(--t1)}
 .bt .arr{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;transition:transform .15s var(--ease)}
 @media(hover:hover) and (pointer:fine){
-  .bt:hover{transform:translateY(-1px)}
-  .bt.p:hover{background:color-mix(in srgb,var(--coral) 86%,var(--ink))}
-  .bt.g:hover{border-color:rgba(244,246,252,.4)}
-  .bt:hover .arr{transform:translateX(3px)}
-  .bt:active{transform:translateY(1px) scale(.985);transition-duration:.09s}}
+  .bt:not(:disabled):not(.soon):hover{transform:translateY(-1px)}
+  .bt.p:not(:disabled):not(.soon):hover{background:color-mix(in srgb,var(--coral) 86%,var(--ink))}
+  .bt.g:not(:disabled):not(.soon):hover{border-color:rgba(244,246,252,.4)}
+  .bt:not(:disabled):not(.soon):hover .arr{transform:translateX(3px)}
+  .bt:not(:disabled):not(.soon):active{transform:translateY(1px) scale(.985);transition-duration:.09s}}
 
 /* ---------- hero: copy on the left, the speaker flyer stack on the right ---------- */
 #hero{position:relative;min-height:100vh;min-height:100svh;display:flex;padding:0 var(--pad);overflow:hidden}
@@ -467,7 +469,10 @@ body[data-footer-highlight] .footer-reveal span{animation:footer-hi .62s ease-in
 .cp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
 .cp-card{display:flex;flex-direction:column;gap:10px;padding:24px;border:1px solid var(--line-2);border-radius:16px;background:var(--raise);transition:border-color .3s var(--ease),background-color .3s var(--ease)}
 .cp-card:hover{border-color:rgba(252,100,68,.5);background:var(--raise-2)}
-.cp-campus{align-self:flex-start;font:500 12px/1 var(--mono);letter-spacing:.06em;color:var(--ink);background:var(--coral);padding:6px 8px;border-radius:6px}
+.cp-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cp-campus{font:500 12px/1 var(--mono);letter-spacing:.06em;color:var(--ink);background:var(--coral);padding:6px 8px;border-radius:6px}
+.cp-role{font:500 11.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--t2);background:rgba(244,246,252,.05);border:1px solid var(--line-2);padding:5px 8px;border-radius:6px}
+.cp-role.chair{color:var(--coral);border-color:rgba(252,100,68,.5);background:rgba(252,100,68,.1)}
 .cp-uni{font:400 14px/20px var(--sans);color:var(--t3);margin:-4px 0 6px}
 .cp-name{font:500 clamp(22px,2.2vw,26px)/1.15 var(--sans);letter-spacing:-.02em;margin:6px 0 0}
 .cp-links{display:grid;margin-top:auto;border-top:1px solid var(--line)}

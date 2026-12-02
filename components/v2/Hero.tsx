@@ -1,7 +1,6 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import Link from "next/link";
 import { useRef } from "react";
 import { EASE, Scramble, SplitWords, useReady } from "./motion/core";
 import { WHATSAPP } from "@/lib/content";
@@ -29,7 +28,7 @@ export default function Hero() {
         <motion.div className="hx-eyebrow" {...show(0.05)}>
           <span className="pill">
             <span className="live-dot" aria-hidden="true" />
-            Delegate registration open
+            Delegate registration coming soon
           </span>
           <span className="hx-org">Organised by the IEEE Student Branch of USJ</span>
         </motion.div>
@@ -58,12 +57,9 @@ export default function Hero() {
 
         <motion.div className="hx-foot" {...show(0.85)}>
           <div className="cta">
-            <Link className="bt p" href="/register">
-              Register now
-              <svg className="arr" viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </Link>
+            <button type="button" className="bt p soon" disabled>
+              Registration coming soon
+            </button>
             <a className="bt g" href={WHATSAPP} target="_blank" rel="noopener">
               Join the delegate group
               <svg className="arr" viewBox="0 0 16 16" aria-hidden="true">
@@ -78,7 +74,7 @@ export default function Hero() {
             </div>
             <div>
               <dt>Delegate registration</dt>
-              <dd>Open now</dd>
+              <dd>Coming soon</dd>
             </div>
             <div>
               <dt>In collaboration with</dt>

@@ -147,15 +147,14 @@
 /* ---------- logo strip ---------- */
 .lstrip{position:relative;z-index:2;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:32px;padding:28px var(--pad);border-block:1px solid var(--line);background:rgba(19,12,38,.35)}
 .lstrip-k{font:400 14px/20px var(--sans);color:var(--t3);white-space:nowrap}
-.lstrip-view{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.lstrip-track{display:flex;width:max-content;list-style:none;margin:0;padding:0;animation:v2strip 48s linear infinite}
+.lstrip-view{overflow:hidden;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.lstrip-view.dragging{cursor:grabbing}
+.lstrip-track{display:flex;width:max-content;list-style:none;margin:0;padding:0;will-change:transform}
 .lstrip-track li{flex:none;display:flex;align-items:center;padding-right:72px}
-.lstrip-track img{height:34px;width:auto;opacity:.72;filter:brightness(0) invert(1);transition:opacity .3s var(--ease)}
+.lstrip-track img{height:34px;width:auto;opacity:.72;filter:brightness(0) invert(1);transition:opacity .3s var(--ease);pointer-events:none}
 .lstrip-track img.raw{filter:none}
 .lstrip-track img.tall{height:52px}
 .lstrip-track li:hover img{opacity:1}
-@keyframes v2strip{to{transform:translateX(-50%)}}
-@media(hover:hover) and (pointer:fine){.lstrip:hover .lstrip-track{animation-play-state:paused}}
 @media(max-width:760px){.lstrip{grid-template-columns:1fr;gap:16px}.lstrip-track img{height:26px}.lstrip-track img.tall{height:40px}.lstrip-track li{padding-right:48px}}
 
 /* ---------- collaboration: campuses in orbit ---------- */
@@ -300,6 +299,7 @@
 .sc-next .sc-n{color:var(--ink)}
 .sc-next>p{color:rgba(19,12,38,.75)}
 .sc-next .bt{margin-top:auto;align-self:flex-start;background:var(--ink);color:var(--paper)}
+.sc-next .bt.soon,.sc-next .bt:disabled{background:rgba(19,12,38,.2);border-color:rgba(19,12,38,.35);color:var(--ink);opacity:.88}
 @media(hover:hover) and (pointer:fine){.sc:not(.sc-next):hover{border-color:rgba(252,100,68,.5);transform:translateY(-6px)}.sc:hover .sc-sp img{filter:none}}
 .sr-bar{position:relative;height:1px;margin:24px var(--pad) 0;background:var(--line-2)}
 .sr-bar i{position:absolute;inset:0;background:var(--coral);transform-origin:0 50%}
@@ -315,8 +315,9 @@
 .band .cta{display:flex;flex-wrap:wrap;gap:12px}
 .mag{display:inline-block}
 .band .bt.p{background:var(--ink);color:var(--paper)}
+.band .bt.p.soon,.band .bt.p:disabled{background:rgba(19,12,38,.22);border-color:rgba(19,12,38,.35);color:var(--ink);opacity:.88}
 .band .bt.g{border-color:rgba(19,12,38,.35);color:var(--ink)}
-@media(hover:hover) and (pointer:fine){.band .bt.p:hover{background:var(--navy)}.band .bt.g:hover{border-color:var(--ink)}}
+@media(hover:hover) and (pointer:fine){.band .bt.p:not(:disabled):not(.soon):hover{background:var(--navy)}.band .bt.g:not(:disabled):not(.soon):hover{border-color:var(--ink)}}
 
 /* ---------- partners ---------- */
 .pt{border-top:1px solid var(--line)}

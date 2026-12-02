@@ -55,10 +55,10 @@ export default function Nav() {
           ))}
         </ul>
         <div className="nav-r">
-          <Link href="/register" className="stat">
+          <span className="stat">
             <span className="dot" aria-hidden="true" />
-            Register now
-          </Link>
+            Registration coming soon
+          </span>
           <button className="mb" id="mb" aria-expanded={open} aria-controls="mn" onClick={() => setOpen(!open)}>
             {open ? "Close" : "Menu"}
           </button>
@@ -71,10 +71,6 @@ export default function Nav() {
             {l.label}
           </a>
         ))}
-        <Link href="/register">
-          <span>{String(MENU_LINKS.length + 1).padStart(2, "0")}</span>
-          Register
-        </Link>
       </div>
     </>
   );

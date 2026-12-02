@@ -7,6 +7,7 @@ import RegisterForm from "@/components/RegisterForm";
 import Toast from "@/components/Toast";
 import { BrushWord } from "@/components/sections/Head";
 import { Footer } from "@/components/sections/Connect";
+import { REGISTRATION_OPEN, WHATSAPP } from "@/lib/content";
 
 const REGISTER_DESCRIPTION =
   "Delegate registration for Road to Legacy 3.0, organised by the IEEE Student Branch of the University of Sri Jayewardenepura.";
@@ -58,8 +59,8 @@ export default function RegisterPage() {
                       <b>AIESEC UoM · ACM UCSC · IEEE SB UoK</b>
                     </div>
                     <div>
-                      <span>Confirmation</span>
-                      <b>Sent immediately via email</b>
+                      <span>{REGISTRATION_OPEN ? "Confirmation" : "Status"}</span>
+                      <b>{REGISTRATION_OPEN ? "Sent immediately via email" : "Coming soon"}</b>
                     </div>
                     <div>
                       <span>Need help?</span>
@@ -70,7 +71,30 @@ export default function RegisterPage() {
                   </div>
                 </div>
 
-                <RegisterForm />
+                {REGISTRATION_OPEN ? (
+                  <RegisterForm />
+                ) : (
+                  <div className="reg-card reg-done">
+                    <p className="label">
+                      <b>02</b>Coming soon
+                    </p>
+                    <h3>Delegate registration is coming soon</h3>
+                    <p className="reg-done-copy">
+                      We&apos;re putting the final touches on delegate registration for Road to Legacy 3.0. Join the delegate WhatsApp group or reach out to our organizing committee for updates.
+                    </p>
+                    <div className="reg-done-actions">
+                      <a className="bt p" href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+                        Join the delegate group
+                        <svg className="arr" viewBox="0 0 16 16" aria-hidden="true">
+                          <path d="M3 8h10M9 4l4 4-4 4" />
+                        </svg>
+                      </a>
+                      <Link className="bt g" href="/contact">
+                        Talk to a contact person
+                      </Link>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </section>

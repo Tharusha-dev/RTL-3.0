@@ -7,7 +7,7 @@ import { prefersReducedMotion } from "@/lib/fx";
 // Over links and buttons the ring opens up, turns coral and reads "1" (signal on); pressing squeezes it.
 // Over text fields the native text caret comes back. Touch devices and coarse pointers keep the system cursor.
 
-const INTERACTIVE = "a,button,[role=button],label,summary,select,.fl-pause";
+const INTERACTIVE = "a,button,[role=button],label,summary,select,.fl-pause,.lstrip-view";
 const TEXT = "input:not([type=checkbox]):not([type=radio]),textarea,[contenteditable]";
 
 export default function Cursor() {

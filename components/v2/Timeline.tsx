@@ -135,11 +135,12 @@ export default function Timeline() {
                   <p className="stop2-n">Phase {(i + 1).toString(2).padStart(4, "0")}</p>
                   <h3>{s.title}</h3>
                   <p className="stop2-t">{s.text}</p>
-                  <span className="stop2-s">{STATE[s.status]}</span>
-                  {s.status === "next" && (
+                  {s.status === "next" ? (
                     <Link href="/register" className="road-cta">
                       Register now <span aria-hidden="true">→</span>
                     </Link>
+                  ) : (
+                    <span className="stop2-s">{STATE[s.status]}</span>
                   )}
                 </motion.div>
               </div>

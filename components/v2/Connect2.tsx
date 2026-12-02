@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import ContactPeople from "@/components/ContactPeople";
 import { LOGO_ROW, PARTNER_GROUPS, SOCIALS } from "@/lib/content";
 import { Head } from "./Blocks";
 import { Rise } from "./motion/core";
@@ -76,10 +77,17 @@ export function ContactV2() {
         <Head
           n={10}
           label="Contact"
-          title="Follow IEEE SB USJ for registration news"
-          accent={["IEEE", "SB", "USJ"]}
-          lead="Session announcements, registration dates and everything RTL 3.0 go out on these channels first."
+          title="Talk to the people running RTL 3.0"
+          accent={["RTL", "3.0"]}
+          lead="Questions about registration or the day itself? Call, email or message any of our contact persons."
         />
+        <Rise y={16}>
+          <ContactPeople />
+        </Rise>
+        <div className="cp-sub">
+          <h3>Follow IEEE SB USJ for registration news</h3>
+          <p>Session announcements and registration dates go out here first.</p>
+        </div>
         <ul className="ct">
           {SOCIALS.map((s, i) => (
             <Rise as="li" key={s.name} delay={i * 0.05} y={16}>

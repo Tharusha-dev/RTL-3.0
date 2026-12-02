@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SectionHead } from "./Head";
-import { FAQS, PARTNER_GROUPS, SOCIALS, TEAM, WHATSAPP } from "@/lib/content";
+import { FAQS, PARTNER_GROUPS, SOCIALS, WHATSAPP } from "@/lib/content";
 
 export function Faq({ idx = "07" }: { idx?: string }) {
   return (
@@ -86,28 +86,16 @@ export function Contact({ idx = "09" }: { idx?: string }) {
             </a>
           ))}
         </div>
-        {TEAM.length > 0 && (
-          <div className="team">
-            {TEAM.map((p) => (
-              <div key={p.name} className="col">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                {p.photo && <img src={p.photo} alt={p.name} loading="lazy" />}
-                <b>{p.name}</b>
-                <span>{p.role}</span>
-                <div className="links">
-                  {p.email && <a href={`mailto:${p.email}`}>Email</a>}
-                  {p.linkedin && (
-                    <a href={p.linkedin} target="_blank" rel="noopener">
-                      LinkedIn
-                    </a>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
       </div>
     </section>
+  );
+}
+
+function FooterPhoneIcon() {
+  return (
+    <svg className="social-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+    </svg>
   );
 }
 
@@ -207,6 +195,12 @@ export function Footer({ base = "/" }: { base?: string }) {
             <div>
               <h2>Contact</h2>
               <ul className="footer-contact" aria-label="Contact channels">
+                <li>
+                  <Link href="/contact">
+                    <FooterPhoneIcon />
+                    <span>Contact persons</span>
+                  </Link>
+                </li>
                 {SOCIALS.map((s) => (
                   <li key={s.name}>
                     <a href={s.href} target="_blank" rel="noopener noreferrer">

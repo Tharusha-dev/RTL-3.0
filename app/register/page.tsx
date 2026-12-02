@@ -61,6 +61,12 @@ export default function RegisterPage() {
                       <span>Confirmation</span>
                       <b>Sent immediately via email</b>
                     </div>
+                    <div>
+                      <span>Need help?</span>
+                      <b>
+                        <Link href="/contact">Talk to a contact person</Link>
+                      </b>
+                    </div>
                   </div>
                 </div>
 

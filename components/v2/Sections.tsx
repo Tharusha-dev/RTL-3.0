@@ -4,6 +4,7 @@ import MemoryTunnel from "./MemoryTunnel";
 import Timeline from "./Timeline";
 import { Rise } from "./motion/core";
 import Orbit from "./Orbit";
+import { FLYERS } from "@/lib/content";
 
 export function AboutV2() {
   return (
@@ -88,7 +89,7 @@ export function CommunityV2() {
           label="Collaboration"
           title="Four campuses, one community"
           accent={["community"]}
-          lead="Road to Legacy 3.0 is organised by the IEEE Student Branch of the University of Sri Jayewardenepura, in collaboration with AIESEC in the University of Moratuwa, the ACM Student Chapter of UCSC, and the IEEE Student Branch of the University of Kelaniya."
+          lead="Road to Legacy 3.0 is organized by the IEEE Student Branch of the University of Sri Jayewardenepura, in collaboration with AIESEC in the University of Moratuwa, the ACM Student Chapter of UCSC, and the IEEE Student Branch of the University of Kelaniya."
         />
         <Orbit />
       </div>
@@ -115,12 +116,46 @@ export function MemoriesSection() {
   );
 }
 
+export function SpeakersSection() {
+  return (
+    <section className="s speakers2" id="speakers" data-t="Speakers">
+      <div className="w">
+        <Head
+          n={7}
+          label="Speaker archive"
+          title="Voices that moved the room"
+          accent={["room"]}
+          lead="Meet a selection of industry voices from the RTL 2.0 stage. The next lineup will be announced through our official channels."
+        />
+        <div className="spk-grid">
+          {FLYERS.map((speaker, i) => (
+            <Rise key={speaker.name} className="spk-card spot" delay={(i % 4) * 0.08} y={24}>
+              <div className="spk-head">
+                <span className="spk-n">{(i + 1).toString(2).padStart(3, "0")}</span>
+                <span className="spk-live">RTL 2.0</span>
+              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <div className="spk-photo">
+                <img src={speaker.photo} alt={speaker.name} loading="lazy" width={480} height={600} />
+              </div>
+              <div className="spk-copy">
+                <h3>{speaker.name}</h3>
+                <p>{speaker.role}</p>
+              </div>
+            </Rise>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function SessionsSection() {
   return (
     <section className="s sessions2" id="sessions" data-t="Sessions">
       <div className="w">
         <Head
-          n={7}
+          n={8}
           label="Sessions"
           title="Last time on the road"
           accent={["road"]}
@@ -146,7 +181,7 @@ export function FaqSection() {
   return (
     <section className="s" id="faq" data-t="FAQ">
       <div className="w">
-        <Head n={8} label="FAQ" title="Questions first-years ask" />
+        <Head n={9} label="FAQ" title="Questions first-years ask" />
         <FaqV2 />
       </div>
     </section>

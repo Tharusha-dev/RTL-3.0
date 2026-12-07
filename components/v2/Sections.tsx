@@ -155,7 +155,7 @@ export function SessionsSection() {
     <section className="s sessions2" id="sessions" data-t="Sessions">
       <div className="w">
         <Head
-          n={8}
+          n={7}
           label="Sessions"
           title="Last time on the road"
           accent={["road"]}
@@ -181,7 +181,7 @@ export function FaqSection() {
   return (
     <section className="s" id="faq" data-t="FAQ">
       <div className="w">
-        <Head n={9} label="FAQ" title="Questions first-years ask" />
+        <Head n={8} label="FAQ" title="Questions first-years ask" />
         <FaqV2 />
       </div>
     </section>

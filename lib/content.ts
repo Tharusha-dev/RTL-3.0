@@ -9,7 +9,7 @@ export const NAV_LINKS = [
   { href: "#mission", label: "Mission" },
   { href: "#roadmap", label: "Roadmap" },
   { href: "#memories", label: "Memories" },
-  { href: "#speakers", label: "Speakers" },
+  // { href: "#speakers", label: "Speakers" }, // hidden for now
   { href: "#sessions", label: "Sessions" },
   { href: "#faq", label: "FAQ" },
   { href: "#contact", label: "Contact" },
@@ -21,7 +21,7 @@ export const MENU_LINKS = [
   { href: "#community", label: "Community" },
   { href: "#roadmap", label: "Roadmap" },
   { href: "#memories", label: "Memories" },
-  { href: "#speakers", label: "Speakers" },
+  // { href: "#speakers", label: "Speakers" }, // hidden for now
   { href: "#sessions", label: "Sessions" },
   { href: "#faq", label: "FAQ" },
   { href: "#partners", label: "Partners" },

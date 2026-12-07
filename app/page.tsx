@@ -24,7 +24,6 @@ import {
   SessionsSection,
   SpeakersSection,
 } from "@/components/v2/Sections";
-// @ts-expect-error CSS side-effect imports are handled by Next.js.
 import "./home.css";
 
 export default function Home() {

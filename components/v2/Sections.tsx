@@ -140,7 +140,9 @@ export function SpeakersSection() {
               </div>
               <div className="spk-copy">
                 <h3>{speaker.name}</h3>
-                <p>{speaker.role}</p>
+                <ul className="spk-roles">
+                  {speaker.roles.map((role) => <li key={role}>{role}</li>)}
+                </ul>
                 <a className="spk-linkedin" href={speaker.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${speaker.name} on LinkedIn`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/assets/linkedin-logo.png" alt="" width={48} height={48} />

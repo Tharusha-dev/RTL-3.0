@@ -391,9 +391,11 @@
 .spk-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(.72) contrast(1.08) brightness(.92);transition:transform .7s var(--ease),filter .5s var(--ease)}
 .spk-copy{position:relative;display:flex;flex:1;flex-direction:column;padding:18px 16px 20px}
 .spk-copy h3{margin:0;font:500 clamp(18px,1.55vw,23px)/1.12 var(--sans);letter-spacing:-.025em}
-.spk-copy p{margin-top:8px;color:var(--t2);font-size:13px;line-height:19px}
-.spk-linkedin{display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin:auto auto 0;padding-top:14px;background:transparent;border-radius:8px;transition:background-color .2s}
-.spk-linkedin img{width:48px;height:48px;filter:invert(56%) sepia(76%) saturate(1743%) hue-rotate(178deg) brightness(103%);transition:filter .2s}
+.spk-roles{display:grid;gap:8px;margin:12px 0 20px;padding:0;list-style:none}
+.spk-roles li{color:var(--t2);font-size:13px;line-height:19px}
+.spk-roles li:first-child{color:var(--t1)}
+.spk-linkedin{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin:auto auto 0 0;padding-top:14px;background:transparent;border-radius:8px;transition:background-color .2s}
+.spk-linkedin img{width:32px;height:32px;filter:invert(56%) sepia(76%) saturate(1743%) hue-rotate(178deg) brightness(103%);transition:filter .2s}
 .spk-linkedin:hover,.spk-linkedin:focus-visible{background:rgba(74,168,255,.15)}
 .spk-linkedin:hover img,.spk-linkedin:focus-visible img{filter:invert(100%)}
 @media(hover:hover) and (pointer:fine){.spk-card:hover{border-color:rgba(252,100,68,.48);transform:translateY(-8px)}.spk-card:hover .spk-photo img{transform:scale(1.035);filter:grayscale(.2) contrast(1.04)}}

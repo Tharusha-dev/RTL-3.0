@@ -4,7 +4,7 @@ import MemoryTunnel from "./MemoryTunnel";
 import Timeline from "./Timeline";
 import { Rise } from "./motion/core";
 import Orbit from "./Orbit";
-import { FLYERS } from "@/lib/content";
+import { CURRENT_SPEAKERS } from "@/lib/content";
 
 export function AboutV2() {
   return (
@@ -122,17 +122,17 @@ export function SpeakersSection() {
       <div className="w">
         <Head
           n={7}
-          label="Speaker archive"
-          title="Voices that moved the room"
-          accent={["room"]}
-          lead="Meet a selection of industry voices from the RTL 2.0 stage. The next lineup will be announced through our official channels."
+          label="RTL 3.0 speakers"
+          title="Meet the speakers"
+          accent={["speakers"]}
+          lead="Meet the confirmed industry voices joining us at Road to Legacy 3.0."
         />
         <div className="spk-grid">
-          {FLYERS.map((speaker, i) => (
+          {CURRENT_SPEAKERS.map((speaker, i) => (
             <Rise key={speaker.name} className="spk-card spot" delay={(i % 4) * 0.08} y={24}>
               <div className="spk-head">
                 <span className="spk-n">{(i + 1).toString(2).padStart(3, "0")}</span>
-                <span className="spk-live">RTL 2.0</span>
+                <span className="spk-live">{speaker.session}</span>
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <div className="spk-photo">
@@ -141,6 +141,10 @@ export function SpeakersSection() {
               <div className="spk-copy">
                 <h3>{speaker.name}</h3>
                 <p>{speaker.role}</p>
+                <a className="spk-linkedin" href={speaker.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${speaker.name} on LinkedIn`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/assets/linkedin-logo.png" alt="" width={48} height={48} />
+                </a>
               </div>
             </Rise>
           ))}

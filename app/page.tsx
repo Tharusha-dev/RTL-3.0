@@ -22,7 +22,7 @@ import {
   MissionV2,
   RoadmapSection,
   SessionsSection,
-  // SpeakersSection, // hidden for now
+  SpeakersSection,
 } from "@/components/v2/Sections";
 import "./home.css";
 
@@ -50,7 +50,7 @@ export default function Home() {
             <CommunityV2 />
             <RoadmapSection />
             <MemoriesSection />
-            {/* <SpeakersSection /> */}
+            <SpeakersSection />
             <SessionsSection />
             <BandSection />
             <FaqSection />

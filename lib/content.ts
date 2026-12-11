@@ -9,7 +9,7 @@ export const NAV_LINKS = [
   { href: "#mission", label: "Mission" },
   { href: "#roadmap", label: "Roadmap" },
   { href: "#memories", label: "Memories" },
-  // { href: "#speakers", label: "Speakers" }, // hidden for now
+  { href: "#speakers", label: "Speakers" },
   { href: "#sessions", label: "Sessions" },
   { href: "#faq", label: "FAQ" },
   { href: "#contact", label: "Contact" },
@@ -21,7 +21,7 @@ export const MENU_LINKS = [
   { href: "#community", label: "Community" },
   { href: "#roadmap", label: "Roadmap" },
   { href: "#memories", label: "Memories" },
-  // { href: "#speakers", label: "Speakers" }, // hidden for now
+  { href: "#speakers", label: "Speakers" },
   { href: "#sessions", label: "Sessions" },
   { href: "#faq", label: "FAQ" },
   { href: "#partners", label: "Partners" },
@@ -65,17 +65,12 @@ export const CHAPTERS = [
   { title: "Friends from three campuses", text: "Delegates from USJ, UOC and UOM together at the RTL 2.0 meetup, the network the event is built for.", photo: PHOTOS.delegates, href: "https://web.facebook.com/photo?fbid=122185867700091765&set=a.122119007798091765" },
 ];
 
-// Hero flyer cards: RTL 2.0 speakers with clean portraits (4:5 crops in /assets/flyers).
-const F = "/assets/flyers";
-export const FLYERS = [
-  { name: "Dakshina Wijayakulathilaka", role: "Lead Game Developer, Mogo Games", photo: `${F}/dakshina.jpg` },
-  { name: "Shamali Weerasinghe", role: "Associate Tech Lead, TIQRI", photo: `${F}/shamali.jpg` },
-  { name: "Rukshan Senanayake", role: "Software Engineer, Enzi LLC", photo: `${F}/rukshan.jpg` },
-  { name: "Hashy Perera", role: "Deputy Head of Operations, SPIL Glass", photo: `${F}/hashini.jpg` },
-  { name: "Nipuna Ruhunage", role: "Security Architect, TIQRI", photo: `${F}/nipuna.jpg` },
-  { name: "Omal Wijegunawardana", role: "Senior Software Engineer, WSO2", photo: `${F}/omal.jpg` },
-  { name: "Dimuth Jayawardena", role: "Senior Game Developer, Mogo Games", photo: `${F}/dimuthu.jpg` },
-  { name: "Vishwajith Weerasinghe", role: "Co-founder, DevX Technologies", photo: `${F}/vihvajith.jpg` },
+// Confirmed RTL 3.0 speakers from the event's speaker details sheet.
+const SP = "/assets/rtl3-speakers";
+export const CURRENT_SPEAKERS = [
+  { name: "Ishara Neranjana", role: "Senior AI/ML Engineer at Gapstars", session: "AI & ML", photo: `${SP}/ishara.jpg`, linkedin: "https://www.linkedin.com/in/isharaneranjana" },
+  { name: "Tharindu Kalhara", role: "DevOps & Cloud Platforms Engineer and AWS Community Builder", session: "Cloud", photo: `${SP}/tharindu.png`, linkedin: "https://www.linkedin.com/in/tharinduk001/" },
+  { name: "Rukshan J. Senanayaka", role: "Research Scholar & Visiting Lecturer at University of Moratuwa", session: "Enterprise Technology", photo: `${SP}/rukshan.png`, linkedin: "https://www.linkedin.com/in/rukshanjs/" },
 ];
 
 // "What do you enjoy?" picker above the sessions: each interest points at the RTL 2.0 talks that match it.

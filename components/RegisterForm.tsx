@@ -101,6 +101,7 @@ type FormState = {
   yearOfStudy: string;
   studentId: string;
   foodPreference: "" | "Veg" | "Non-Veg";
+  ambassadorCode: string;
 };
 
 const INITIAL: FormState = {
@@ -115,6 +116,7 @@ const INITIAL: FormState = {
   yearOfStudy: "",
   studentId: "",
   foodPreference: "",
+  ambassadorCode: "",
 };
 
 type Errors = Partial<Record<keyof FormState, string>>;
@@ -432,6 +434,23 @@ export default function RegisterForm() {
             ))}
           </div>
           {errors.foodPreference && <p className="reg-err">{errors.foodPreference}</p>}
+        </div>
+
+        <div className="reg-field">
+          <label htmlFor="reg-ambassadorCode">Ambassador reference number (optional)</label>
+          <input
+            id="reg-ambassadorCode"
+            name="ambassadorCode"
+            type="text"
+            autoComplete="off"
+            autoCapitalize="characters"
+            spellCheck={false}
+            placeholder="e.g. RTL001 or IEEESB0001"
+            value={form.ambassadorCode}
+            onChange={(e) => setField("ambassadorCode", e.target.value)}
+            aria-invalid={Boolean(errors.ambassadorCode)}
+          />
+          {errors.ambassadorCode && <p className="reg-err">{errors.ambassadorCode}</p>}
         </div>
       </div>
 

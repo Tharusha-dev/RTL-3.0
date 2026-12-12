@@ -27,6 +27,8 @@ export type RegistrationInput = {
   yearOfStudy: string;
   studentId: string;
   foodPreference: string;
+  /** Optional: empty when the delegate was not referred by an ambassador. */
+  ambassadorCode: string;
 };
 
 export type RegistrationField = keyof RegistrationInput;
@@ -42,6 +44,15 @@ export function normalizeNic(value: unknown): string {
 
 export function normalizePhone(value: unknown): string {
   return clean(value).replace(/[\s()-]/g, "");
+}
+
+export function normalizeAmbassadorCode(value: unknown): string {
+  return clean(value).replace(/[\s-]+/g, "").toUpperCase();
+}
+
+export function isValidAmbassadorCode(code: string): boolean {
+  // Format only (RTL001 / IEEESB0001). The "Ambassadors" sheet tab decides which codes actually exist.
+  return /^(?:RTL\d{3}|IEEESB\d{4})$/.test(code);
 }
 
 export function isValidEmail(email: string): boolean {
@@ -75,6 +86,7 @@ export function sanitizeRegistration(raw: Record<string, unknown>): Registration
     yearOfStudy: clean(raw.yearOfStudy),
     studentId: clean(raw.studentId),
     foodPreference: clean(raw.foodPreference),
+    ambassadorCode: normalizeAmbassadorCode(raw.ambassadorCode),
   };
 }
 
@@ -140,6 +152,10 @@ export function validateRegistration(data: RegistrationInput): RegistrationError
     errors.foodPreference = "Select your food preference.";
   } else if (!(FOOD_PREFERENCES as readonly string[]).includes(data.foodPreference)) {
     errors.foodPreference = "Select Veg or Non-Veg.";
+  }
+
+  if (data.ambassadorCode && !isValidAmbassadorCode(data.ambassadorCode)) {
+    errors.ambassadorCode = "Enter a valid ambassador code (e.g. RTL001 or IEEESB0001), or leave it blank.";
   }
 
   return errors;

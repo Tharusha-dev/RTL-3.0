@@ -11,6 +11,16 @@
  *      - Execute as: Me
  *      - Who has access: Anyone
  *    Copy the Web App URL and set GOOGLE_SCRIPT_URL in your website's .env.local / Vercel env.
+ *
+ * Updating an existing deployment (keeps the same Web App URL):
+ * 1. Replace Code.gs with this file and save.
+ * 2. Run `setupSheet` once. It adds the "Ambassador Code" column and the "Ambassadors" tab;
+ *    existing registrations are left as they are.
+ * 3. Deploy -> Manage deployments -> Edit (pencil) -> Version: New version -> Deploy.
+ *
+ * Ambassadors: the "Ambassadors" tab is the live list of accepted codes. To add one, add a row
+ * with the code and name, then run `setupSheet` to fill in its referral count formula.
+ * The website accepts codes shaped like RTL001 or IEEESB0001.
  */
 
 const SHEET_NAME = "Registrations";
@@ -34,9 +44,55 @@ const HEADERS = [
   "Email Status",
 ];
 
+const AMBASSADORS_SHEET_NAME = "Ambassadors";
+const AMBASSADOR_HEADERS = ["Code", "Ambassador", "Referrals"];
+// Located by name rather than position, so columns added by hand to "Registrations" are never overwritten.
+const AMBASSADOR_CODE_HEADER = "Ambassador Code";
+
+// Initial contents of the "Ambassadors" tab.
+const AMBASSADORS = [
+  ["RTL001", "Kavithma"],
+  ["RTL002", "Neluni"],
+  ["RTL003", "Tharani"],
+  ["RTL004", "Chamodhi"],
+  ["RTL005", "Milan"],
+  ["RTL006", "Dhanuka"],
+  ["RTL007", "Dilitha"],
+  ["RTL008", "Dinithi"],
+  ["RTL009", "Imashi"],
+  ["RTL010", "Kaveesha"],
+  ["RTL011", "Chamathi"],
+  ["RTL012", "Shehan"],
+  ["RTL013", "Dilith"],
+  ["RTL014", "Sashin"],
+  ["RTL015", "Kishani"],
+  ["RTL016", "Nishani"],
+  ["IEEESB0001", "Sithum Pathirana"],
+  ["IEEESB0002", "Hasini Mallawarachchi"],
+  ["IEEESB0003", "Disen Sathnidu Thenuwara"],
+  ["IEEESB0004", "Hashan Hirantha"],
+  ["IEEESB0005", "Dulwan Nettasinghe"],
+  ["IEEESB0006", "Bethmage Janodi Chamodya"],
+  ["IEEESB0007", "Kavindu Malishka"],
+  ["IEEESB0008", "Imashi Sandeepa"],
+  ["IEEESB0009", "Gamage Menul Minthaka Perera"],
+  ["IEEESB0010", "Dewmi Nimsara"],
+  ["IEEESB0011", "Jayasinghe Mudiyanselage Harshi Madhushani Jayasinghe"],
+  ["IEEESB0012", "K.W.Ridmi Navodya"],
+  ["IEEESB0013", "Sapumohottige Amasha Kaushani sapumohotti"],
+  ["IEEESB0014", "A.M.M.J.V.P.Abeygunawardhana"],
+  ["IEEESB0015", "Wanshika Kaluhendiwala"],
+  ["IEEESB0016", "Geemuni Anjana Kawshan De Silva"],
+  ["IEEESB0017", "Mihitha Hapuarachchi"],
+  ["IEEESB0018", "Arib Jibbrey"],
+  ["IEEESB0019", "Nuthara Perera"],
+  ["IEEESB0020", "Kavindu Ayodya"],
+];
+
 /**
- * Run this once from the Apps Script editor to initialize the "Registrations" sheet
+ * Run this from the Apps Script editor to initialize the "Registrations" and "Ambassadors" sheets
  * with formatted headers, frozen header row, text formatting for IDs/phones, and column widths.
+ * Safe to run again on a sheet that already has registrations.
  */
 function setupSheet() {
   const sheet = getOrCreateSheet_();
@@ -62,7 +118,10 @@ function setupSheet() {
     sheet.setColumnWidth(i + 1, w);
   });
 
-  Logger.log("Sheet '%s' is ready.", SHEET_NAME);
+  getAmbassadorCodeColumn_(sheet);
+  setupAmbassadors_();
+
+  Logger.log("Sheets '%s' and '%s' are ready.", SHEET_NAME, AMBASSADORS_SHEET_NAME);
   return "Sheet setup complete.";
 }
 
@@ -116,6 +175,7 @@ function doPost(e) {
     const yearOfStudy = clean_(data.yearOfStudy);
     const studentId = clean_(data.studentId);
     const foodPreference = clean_(data.foodPreference);
+    const ambassadorCode = normalizeAmbassadorCode_(data.ambassadorCode);
 
     const missing = [];
     if (!fullName) missing.push("Full name");
@@ -159,6 +219,15 @@ function doPost(e) {
       });
     }
 
+    if (ambassadorCode && !ambassadorExists_(ambassadorCode)) {
+      return jsonResponse_({
+        ok: false,
+        error: "Ambassador reference number not recognised. Check it, or leave it blank.",
+      });
+    }
+    // Resolved before the email is sent, so a sheet problem cannot follow a confirmation.
+    const ambassadorColumn = getAmbassadorCodeColumn_(sheet);
+
     const firstName = extractFirstName_(fullName);
     let emailStatus = "Sent";
 
@@ -197,6 +266,9 @@ function doPost(e) {
     sheet.getRange(rowIndex, 5).setNumberFormat("@");
     sheet.getRange(rowIndex, 11).setNumberFormat("@");
     sheet.getRange(rowIndex, 1, 1, HEADERS.length).setValues([rowValues]);
+    if (ambassadorCode) {
+      sheet.getRange(rowIndex, ambassadorColumn).setValue(ambassadorCode);
+    }
 
     return jsonResponse_({
       ok: true,
@@ -230,6 +302,89 @@ function ensureHeaders_(sheet) {
   if (sheet.getLastRow() === 0) {
     setupSheet();
   }
+}
+
+/**
+ * Returns the 1-based "Ambassador Code" column in "Registrations",
+ * adding it after the last used column if it does not exist yet.
+ */
+function getAmbassadorCodeColumn_(sheet) {
+  const lastColumn = sheet.getLastColumn();
+  const headers = sheet.getRange(1, 1, 1, lastColumn).getValues()[0].map(clean_);
+  const index = headers.indexOf(AMBASSADOR_CODE_HEADER);
+  if (index !== -1) return index + 1;
+
+  const column = lastColumn + 1;
+  if (column > sheet.getMaxColumns()) {
+    sheet.insertColumnAfter(lastColumn);
+  }
+  sheet
+    .getRange(1, column)
+    .setValue(AMBASSADOR_CODE_HEADER)
+    .setBackground("#192e50")
+    .setFontColor("#f4f6fc")
+    .setFontWeight("bold")
+    .setVerticalAlignment("middle");
+  sheet.setColumnWidth(column, 160);
+  return column;
+}
+
+/**
+ * Creates the "Ambassadors" tab, adds any AMBASSADORS missing from it, and (re)writes the
+ * referral formulas. Counts are formulas over "Registrations", so deleting or correcting
+ * a registration updates them automatically.
+ */
+function setupAmbassadors_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const registrations = getOrCreateSheet_();
+  const sheet = ss.getSheetByName(AMBASSADORS_SHEET_NAME) || ss.insertSheet(AMBASSADORS_SHEET_NAME);
+
+  sheet
+    .getRange(1, 1, 1, AMBASSADOR_HEADERS.length)
+    .setValues([AMBASSADOR_HEADERS])
+    .setBackground("#192e50")
+    .setFontColor("#f4f6fc")
+    .setFontWeight("bold")
+    .setVerticalAlignment("middle");
+  sheet.setFrozenRows(1);
+  [140, 380, 110].forEach(function (w, i) {
+    sheet.setColumnWidth(i + 1, w);
+  });
+
+  const existing = getAmbassadorCodes_(sheet);
+  const missing = AMBASSADORS.filter(function (row) {
+    return existing.indexOf(row[0]) === -1;
+  });
+  if (missing.length > 0) {
+    sheet.getRange(sheet.getLastRow() + 1, 1, missing.length, 2).setValues(missing);
+  }
+
+  const column = getAmbassadorCodeColumn_(registrations);
+  const letter = registrations.getRange(1, column).getA1Notation().replace(/\d+/g, "");
+  const formulas = getAmbassadorCodes_(sheet).map(function (code, i) {
+    return [code ? "=COUNTIF('" + SHEET_NAME + "'!" + letter + ":" + letter + ",A" + (i + 2) + ")" : ""];
+  });
+  sheet.getRange(2, 3, formulas.length, 1).setFormulas(formulas);
+}
+
+function getAmbassadorCodes_(sheet) {
+  const lastRow = sheet.getLastRow();
+  if (lastRow <= 1) return [];
+  return sheet.getRange(2, 1, lastRow - 1, 1).getValues().map(function (row) {
+    return normalizeAmbassadorCode_(row[0]);
+  });
+}
+
+function ambassadorExists_(code) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss.getSheetByName(AMBASSADORS_SHEET_NAME)) {
+    setupAmbassadors_();
+  }
+  return getAmbassadorCodes_(ss.getSheetByName(AMBASSADORS_SHEET_NAME)).indexOf(code) !== -1;
+}
+
+function normalizeAmbassadorCode_(val) {
+  return clean_(val).replace(/[\s-]+/g, "").toUpperCase();
 }
 
 function isDuplicate_(sheet, email, nic) {

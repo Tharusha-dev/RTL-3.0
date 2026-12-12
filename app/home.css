@@ -402,6 +402,7 @@
 @media(max-width:1100px){.spk-grid{max-width:900px}}
 @media(max-width:760px){.spk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.spk-card{border-radius:16px}.spk-copy{padding:14px 12px 16px}.spk-head{height:44px;padding:0 12px}.spk-photo{margin:0 8px}}
 @media(max-width:420px){.spk-grid{grid-template-columns:1fr}.spk-photo{aspect-ratio:4/4.6}}
+.spk-grid:has(> :only-child){grid-template-columns:minmax(0,340px);justify-content:center}
 @media(prefers-reduced-motion:reduce){
   .v2-amb::after{animation:none}
   .trip{height:auto}.trip-pin{position:static;height:auto}}

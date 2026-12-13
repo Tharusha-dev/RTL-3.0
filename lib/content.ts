@@ -71,6 +71,7 @@ const SP = "/assets/rtl3-speakers";
 export const CURRENT_SPEAKERS = [
   // { name: "Ishara Neranjana", roles: ["Senior AI/ML Engineer at Gapstars"], session: "AI & ML", photo: `${SP}/ishara.jpg`, linkedin: "https://www.linkedin.com/in/isharaneranjana" },
   { name: "Tharindu Kalhara", roles: ["DevOps & Cloud Platforms Engineer - Associate", "AWS Community Builder & AWS Certified Solutions Architect", "Founder of Cloud Iskole & CCSL Community", "Visiting Lecturer at IDET & PSR Academy", "YouTuber & Content Creator", "BICT (Hons) Specialized in Software Engineering (UG)"], session: "Cloud", photo: `${SP}/tharindu.png`, linkedin: "https://www.linkedin.com/in/tharinduk001/" },
+  { name: "Fahad Farook", roles: ["International Trainer", "Certified Transformative Coach", "Co-Founder of Popcorn Teams & Beast Nation Fitness"], session: "Motivational Speech", photo: "/assets/speakers/farook.jpg", linkedin: "https://www.linkedin.com/in/ffarook/" },
   // { name: "Rukshan J. Senanayaka", roles: ["Research Scholar & Visiting Lecturer, University of Moratuwa", "Consultant - Associate Technical Lead, Allion Technologies"], session: "Enterprise Technology", photo: `${SP}/rukshan.png`, linkedin: "https://www.linkedin.com/in/rukshanjs/" },
 ];
 

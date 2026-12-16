@@ -66,14 +66,13 @@ export const CHAPTERS = [
 ];
 
 // Confirmed RTL 3.0 speakers from the event's speaker details sheet.
-// Commented-out speakers are hidden from the site for now; uncomment to show them.
 const SP = "/assets/rtl3-speakers";
 export const CURRENT_SPEAKERS = [
-  // { name: "Ishara Neranjana", roles: ["Senior AI/ML Engineer at Gapstars"], session: "AI & ML", photo: `${SP}/ishara.jpg`, linkedin: "https://www.linkedin.com/in/isharaneranjana" },
+  { name: "Ishara Neranjana", roles: ["Senior AI/ML Engineer", "Gapstars"], session: "Artificial Intelligence and Machine Learning", photo: `${SP}/ishara.jpg`, linkedin: "https://www.linkedin.com/in/isharaneranjana" },
   { name: "Tharindu Kalhara", roles: ["DevOps & Cloud Platforms Engineer - Associate", "AWS Community Builder & AWS Certified Solutions Architect", "Founder of Cloud Iskole & CCSL Community", "Visiting Lecturer at IDET & PSR Academy", "YouTuber & Content Creator", "BICT (Hons) Specialized in Software Engineering (UG)"], session: "Cloud", photo: `${SP}/tharindu.png`, linkedin: "https://www.linkedin.com/in/tharinduk001/" },
   { name: "Fahad Farook", roles: ["International Trainer", "Certified Transformative Coach", "Co-Founder of Popcorn Teams", "Co-Founder of Beast Nation Fitness"], session: "Motivational Speech", photo: `${SP}/fahad.png`, linkedin: "https://www.linkedin.com/in/ffarook/" },
   { name: "Uvindu Dharmawardana", roles: ["Senior Site Reliability Engineer", "Choreo Labs (WSO2)"], session: "Software Engineering & DevOps", photo: `${SP}/uvindu.jpg`, linkedin: "https://www.linkedin.com/in/uvindu-dharmawardana-57aa13143/" },
-  // { name: "Rukshan J. Senanayaka", roles: ["Research Scholar & Visiting Lecturer, University of Moratuwa", "Consultant - Associate Technical Lead, Allion Technologies"], session: "Enterprise Technology", photo: `${SP}/rukshan.png`, linkedin: "https://www.linkedin.com/in/rukshanjs/" },
+  { name: "Rukshan J. Senanayaka", roles: ["Research Scholar & Visiting Lecturer, University of Moratuwa", "Consultant - Associate Technical Lead, Allion Technologies"], session: "Data Engineering and Enterprise Technology", photo: `${SP}/rukshan.png`, linkedin: "https://www.linkedin.com/in/rukshanjs/" },
 ];
 
 // "What do you enjoy?" picker above the sessions: each interest points at the RTL 2.0 talks that match it.

@@ -68,7 +68,7 @@ export const CHAPTERS = [
 // Confirmed RTL 3.0 speakers from the event's speaker details sheet.
 const SP = "/assets/rtl3-speakers";
 export const CURRENT_SPEAKERS = [
-  { name: "Ishara Neranjana", roles: ["Senior AI/ML Engineer", "Gapstars"], session: "Artificial Intelligence and Machine Learning", photo: `${SP}/ishara.jpg`, linkedin: "https://www.linkedin.com/in/isharaneranjana" },
+  { name: "Shehan Sangeeth Perera Balasuriya", roles: ["Director, LEVELSTAIR", "Academic Instructor, SCU", "BSc (Hons) Computer Science | University of Bedfordshire", "MSc Big Data Analytics (Reading) | Robert Gordon University"], session: "Game Development", photo: `${SP}/shehan.jpeg`, linkedin: "https://www.linkedin.com/" },
   { name: "Tharindu Kalhara", roles: ["DevOps & Cloud Platforms Engineer - Associate", "AWS Community Builder & AWS Certified Solutions Architect", "Founder of Cloud Iskole & CCSL Community", "Visiting Lecturer at IDET & PSR Academy", "YouTuber & Content Creator", "BICT (Hons) Specialized in Software Engineering (UG)"], session: "Cloud", photo: `${SP}/tharindu.png`, linkedin: "https://www.linkedin.com/in/tharinduk001/" },
   { name: "Fahad Farook", roles: ["International Trainer", "Certified Transformative Coach", "Co-Founder of Popcorn Teams", "Co-Founder of Beast Nation Fitness"], session: "Motivational Speech", photo: `${SP}/fahad.png`, linkedin: "https://www.linkedin.com/in/ffarook/" },
   { name: "Uvindu Dharmawardana", roles: ["Senior Site Reliability Engineer", "Choreo Labs (WSO2)"], session: "Software Engineering & DevOps", photo: `${SP}/uvindu.jpg`, linkedin: "https://www.linkedin.com/in/uvindu-dharmawardana-57aa13143/" },
